@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { BrandLogo } from './BrandLogo'
 import { ArrowUp } from './Icons'
 
 function formatLocalTime(timeZone) {
@@ -30,12 +31,9 @@ export function Footer({ profile }) {
     <footer className="footer">
       <div className="container footer-inner">
         <div className="footer-left">
-          <span className="footer-brand">
-            {profile.fullName}
-            <span className="nav-brand-dot">.</span> — {profile.role}
-          </span>
+          <BrandLogo markSize={28} showSubtitle subtitle={profile.tagline} />
           <span className="footer-copy">
-            © {year} {profile.fullName}. All rights reserved.
+            © {year} {profile.fullName}. {profile.motto}
           </span>
         </div>
 

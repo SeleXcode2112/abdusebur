@@ -24,7 +24,7 @@ export function Experience({ timeline }) {
           <div className="timeline-sticky">
             <span className="eyebrow">Journey</span>
             <h2 className="section-heading">
-              Experience &amp; <span className="serif-italic">education.</span>
+              Experience &amp; <span className="brand-accent-text">education.</span>
             </h2>
             <p
               style={{

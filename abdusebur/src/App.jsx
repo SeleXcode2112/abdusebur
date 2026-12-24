@@ -8,6 +8,7 @@ import { Navbar } from './Components/Navbar'
 import { ProjectModal } from './Components/ProjectModal'
 import { Projects } from './Components/Projects'
 import { Services } from './Components/Services'
+import { Skills } from './Components/Skills'
 import { portfolioData } from './data/portfolioData'
 
 function App() {
@@ -22,17 +23,15 @@ function App() {
       <Navbar profile={portfolioData.profile} />
 
       <main id="main-content">
-        <Hero profile={portfolioData.profile} />
+        <Hero profile={portfolioData.profile} brand={portfolioData.brand} />
         <About profile={portfolioData.profile} />
+        <Skills skillGroups={portfolioData.skillGroups} />
         <Projects
           projects={portfolioData.projects}
           onSelectProject={setSelectedProject}
         />
-        <Services
-          services={portfolioData.services}
-          skillGroups={portfolioData.skillGroups}
-        />
         <Experience timeline={portfolioData.timeline} />
+        <Services services={portfolioData.services} />
         <Contact
           profile={portfolioData.profile}
           contact={portfolioData.contact}

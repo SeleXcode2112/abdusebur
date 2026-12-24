@@ -7,25 +7,44 @@ import projectSystemsImg from '../assets/project-systems.jpg'
  * ============================================================================
  *  PORTFOLIO DATA — SINGLE SOURCE OF TRUTH
  * ============================================================================
+ *  Brand identity synced from:
+ *  - Official Abdusebur Brand Sheet (Build. Innovate. Inspire.)
+ *  - src/assets/abdusebur-brand-kit/abdusebur/colors.css
+ *      Primary Blue: #2563EB
+ *      Navy Dark:    #0B1F44
+ *      Accent Blue:  #38BDF8
+ *      Light:        #F8FAFC
+ *
  *  Edit this single file to update Abdusebur's entire portfolio:
- *  - Name, role, location, availability, headline, bio, stats, links
+ *  - Bio, location, availability, links, email, resume
  *  - Optional real portrait image (import from ../assets/portrait.jpg)
  *  - Projects (detail modal, case study, metrics, stack, links, cover art)
  *  - Services & Technical Stack
  *  - Experience & Education timeline
  *  - Contact form endpoint (Formspree / custom API) or mailto fallback
- *
- *  Placeholder copy is marked cleanly so you can swap it in minutes.
  * ============================================================================
  */
 
 export const portfolioData = {
+  brand: {
+    name: 'Abdusebur',
+    subtitle: 'Portfolio · Developer · Innovator',
+    motto: 'Build. Innovate. Inspire.',
+    colors: [
+      { name: 'Primary Blue', hex: '#2563EB' },
+      { name: 'Navy Dark', hex: '#0B1F44' },
+      { name: 'Accent Blue', hex: '#38BDF8' },
+      { name: 'Light', hex: '#F8FAFC' },
+    ],
+  },
+
   profile: {
     brandMark: 'Abdusebur',
-    monogram: 'AB',
+    monogram: 'A',
     fullName: 'Abdusebur',
-    role: 'Software & Web Developer',
-    tagline: 'Full-Stack Engineering · UI Systems · Scalable APIs',
+    role: 'Developer · Innovator',
+    tagline: 'Portfolio · Developer · Innovator',
+    motto: 'Build. Innovate. Inspire.',
     location: 'Addis Ababa, Ethiopia',
     timezone: 'Africa/Addis_Ababa',
     availability: {
@@ -34,19 +53,19 @@ export const portfolioData = {
       year: 'Q1 2027',
     },
     hero: {
-      eyebrow: 'Software & Web Developer',
-      headlineLead: 'Engineering digital products',
-      headlineItalic: 'built to endure',
-      headlineTrail: 'and crafted to feel effortless.',
+      eyebrow: 'Portfolio · Developer · Innovator',
+      headlineLead: 'Build.',
+      headlineAccent: 'Innovate.',
+      headlineTrail: 'Inspire.',
       subcopy:
-        'I partner with founders, product teams, and studios to architect fast web applications, resilient backend systems, and interfaces with lasting editorial clarity.',
-      primaryCta: 'View Selected Work',
+        'Crafting fast web applications, scalable backend systems, and refined digital experiences that turn bold ideas into lasting software.',
+      primaryCta: 'View Projects',
       secondaryCta: 'Start a Conversation',
     },
     about: {
       sectionLabel: 'About',
-      headingLead: 'Code with architectural restraint and',
-      headingItalic: 'product intuition.',
+      headingLead: 'Engineering with precision and',
+      headingAccent: 'purposeful innovation.',
       /**
        * To use Abdusebur's real portrait:
        * 1. Place the photo at `src/assets/abdusebur.jpg`
@@ -54,23 +73,23 @@ export const portfolioData = {
        * 3. Set `portraitImage: portraitImg`
        */
       portraitImage: null,
-      portraitCaption: 'Abdusebur — Software & Web Developer',
+      portraitCaption: 'Abdusebur — Developer · Innovator',
       paragraphs: [
-        'I am a software and web developer focused on the intersection of clean systems architecture and thoughtful user experience. Over the past five years, I have helped teams turn ambiguous product specs into reliable, high-performing applications shipped to real users.',
-        'Whether designing a component library in React and TypeScript, tuning a PostgreSQL query path under heavy load, or owning a full-stack build from database schema to deployment pipeline, I favor clarity, maintainability, and measurable outcomes over hype.',
+        'I am a software and web developer focused on the intersection of clean systems architecture and thoughtful user experience. Guided by the motto Build. Innovate. Inspire., I help teams turn ambitious ideas into reliable, high-performing products shipped to real users.',
+        'Whether building a component library in React, designing a scalable backend API, or tuning database performance under load, I prioritize clarity, maintainability, and measurable outcomes.',
       ],
       principles: [
         {
-          title: 'Clarity over cleverness',
+          title: 'Build cleanly',
           detail: 'Readable architecture and explicit data flows that teams enjoy inheriting.',
         },
         {
-          title: 'Performance by default',
-          detail: 'Lean bundles, deliberate caching, and sub-second interactions on every device.',
+          title: 'Innovate purposefully',
+          detail: 'Modern tooling and smart automation focused strictly on solving real problems.',
         },
         {
-          title: 'End-to-end ownership',
-          detail: 'From initial interface prototyping to production monitoring and CI/CD.',
+          title: 'Inspire through craft',
+          detail: 'Responsive speed, sharp visual hierarchy, and reliable end-to-end execution.',
         },
       ],
       stats: [
@@ -81,7 +100,7 @@ export const portfolioData = {
       ],
     },
     email: 'hello@abdusebur.dev',
-    resumeUrl: '#contact', // Replace with '/resume.pdf' or Google Drive / URL
+    resumeUrl: '#contact', // Replace with '/resume.pdf' or Google Drive URL
     socials: [
       { label: 'GitHub', handle: '@abdusebur', url: 'https://github.com/' },
       { label: 'LinkedIn', handle: '/in/abdusebur', url: 'https://linkedin.com/' },
@@ -92,9 +111,8 @@ export const portfolioData = {
 
   /**
    * Projects shown in Selected Work.
-   * `coverKey` maps to bespoke artwork in `src/Components/ProjectArtwork.jsx`.
-   * Replace `coverImage` with an imported image (`import img from '../assets/...'`)
-   * whenever you want to display a custom screenshot or generated visual.
+   * `coverImage` displays the bundled studio visuals for projects 01–04.
+   * Swap with screenshots or imported images anytime.
    */
   projects: [
     {
@@ -178,14 +196,14 @@ export const portfolioData = {
       liveUrl: 'https://example.com',
       repoUrl: 'https://github.com/',
       summary:
-        'A bespoke editorial e-commerce architecture paired with an accessible, token-driven React component library shared across three sister brands.',
+        'A modern e-commerce architecture paired with an accessible, token-driven React component library shared across three sister brands.',
       challenge:
         'Slow legacy storefront templates hurt mobile conversion and made every seasonal campaign require weeks of duplicated front-end work.',
       solution:
         'Architected a modular design system with strict WCAG AA contrast, zero-layout-shift media loading, instant client-side cart state, and clean CMS-driven landing blocks.',
       highlights: [
         '42 accessible, documented UI primitives with keyboard navigation and RTL readiness',
-        'Editorial lookbook sections with smooth hardware-accelerated transitions',
+        'Responsive showcase sections with smooth hardware-accelerated transitions',
         'Edge-cached catalog pages and optimistic checkout updates',
       ],
       metrics: [
@@ -215,7 +233,7 @@ export const portfolioData = {
       challenge:
         'Small engineering teams needed dependable API visibility without paying steep per-seat enterprise observability pricing.',
       solution:
-        'Designed a compact ingestion service with batched writes, rolling time-series aggregation, and a calm dark interface built for incident triage at 2 AM.',
+        'Designed a compact ingestion service with batched writes, rolling time-series aggregation, and a calm dark navy interface built for incident triage.',
       highlights: [
         'Sub-second search across structured request traces and error fingerprints',
         'Single-command Docker Compose deployment for effortless self-hosting',
@@ -233,7 +251,7 @@ export const portfolioData = {
       id: 'sable-booking',
       index: '05',
       title: 'Sable Studio Booking',
-      subtitle: 'Editorial scheduling, deposits & client portal for creatives',
+      subtitle: 'Scheduling, deposits & client portal for creative spaces',
       category: 'Frontend',
       year: '2024',
       client: 'Sable Creative Spaces',
@@ -352,11 +370,11 @@ export const portfolioData = {
       id: 'exp-1',
       type: 'experience',
       period: '2024 — Present',
-      role: 'Independent Software & Web Developer',
-      organization: 'Self-Employed / Client Practice',
+      role: 'Independent Developer & Innovator',
+      organization: 'Abdusebur Studio / Client Practice',
       location: 'Remote · Addis Ababa',
       summary:
-        'Partnering directly with startups, agencies, and businesses to architect and ship custom web platforms, internal tooling, and high-converting marketing experiences.',
+        'Partnering directly with startups, agencies, and businesses to architect and ship custom web platforms, internal tooling, and high-converting digital experiences.',
       highlights: [
         'Delivered 12+ client launches across fintech, logistics, and e-commerce with zero missed critical deadlines.',
         'Owned full product lifecycle including technical scoping, UI execution, API integration, and production support.',
@@ -418,8 +436,8 @@ export const portfolioData = {
 
   contact: {
     eyebrow: 'Contact',
-    headingLead: 'Have an ambitious project?',
-    headingItalic: "Let's build it properly.",
+    headingLead: 'Ready to build something',
+    headingAccent: 'that inspires?',
     description:
       'Currently booking select freelance builds, technical collaborations, and full-time engineering opportunities. I typically respond within 24 hours.',
     /**

@@ -1,7 +1,8 @@
 import { useReveal } from '../hooks/useReveal'
+import { BrandMark } from './BrandLogo'
 
 export function About({ profile }) {
-  const { about, monogram, location } = profile
+  const { about, location, motto } = profile
   const [ref, visible] = useReveal()
 
   return (
@@ -21,12 +22,15 @@ export function About({ profile }) {
                   <span className="portrait-crosshair tr" aria-hidden="true" />
                   <span className="portrait-crosshair bl" aria-hidden="true" />
                   <span className="portrait-crosshair br" aria-hidden="true" />
-                  <div className="portrait-monogram" aria-label={profile.fullName}>
-                    {monogram}
-                    <span>.</span>
+                  <div className="portrait-brand-stack">
+                    <BrandMark size={136} />
+                    <div className="portrait-brand-name">
+                      <span>A</span>bdusebur
+                    </div>
+                    <div className="portrait-brand-motto">{motto}</div>
                   </div>
                   <div className="portrait-monogram-note">
-                    <span>Portrait slot</span>
+                    <span>Identity Slot</span>
                     <span>{location.split(',')[0]}</span>
                   </div>
                 </div>
@@ -42,7 +46,7 @@ export function About({ profile }) {
             <span className="eyebrow">{about.sectionLabel}</span>
             <h2 className="section-heading">
               {about.headingLead}{' '}
-              <span className="serif-italic">{about.headingItalic}</span>
+              <span className="brand-accent-text">{about.headingAccent}</span>
             </h2>
 
             <div className="about-body">

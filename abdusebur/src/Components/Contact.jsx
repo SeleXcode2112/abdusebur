@@ -101,7 +101,7 @@ export function Contact({ profile, contact }) {
             <span className="eyebrow">{contact.eyebrow}</span>
             <h2 className="section-heading">
               {contact.headingLead}{' '}
-              <span className="serif-italic">{contact.headingItalic}</span>
+              <span className="brand-accent-text">{contact.headingAccent}</span>
             </h2>
             <p className="contact-copy">{contact.description}</p>
 

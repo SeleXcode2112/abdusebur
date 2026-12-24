@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useReveal } from '../hooks/useReveal'
 import { PlusIcon } from './Icons'
 
-export function Services({ services, skillGroups }) {
+export function Services({ services }) {
   const [openIndex, setOpenIndex] = useState(0)
   const [ref, visible] = useReveal()
 
@@ -12,9 +12,9 @@ export function Services({ services, skillGroups }) {
         <div ref={ref} className={`reveal ${visible ? 'is-visible' : ''}`}>
           <div className="services-layout">
             <div className="services-intro">
-              <span className="eyebrow">Capabilities</span>
+              <span className="eyebrow">Services</span>
               <h2 className="section-heading">
-                How I help teams <span className="serif-italic">ship better.</span>
+                How I help teams <span className="brand-accent-text">ship better.</span>
               </h2>
               <p>
                 Focused engineering across the full product lifecycle—combining solid
@@ -57,22 +57,6 @@ export function Services({ services, skillGroups }) {
                   </div>
                 )
               })}
-            </div>
-          </div>
-
-          <div className="skills-wrap">
-            <span className="eyebrow">Technical Stack</span>
-            <div className="skills-grid">
-              {skillGroups.map((group) => (
-                <div key={group.category}>
-                  <h3 className="skill-group-title">{group.category}</h3>
-                  <ul className="skill-list">
-                    {group.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
             </div>
           </div>
         </div>

@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
+import { BrandLogo } from './BrandLogo'
 import { ArrowUpRight, CloseIcon, MenuIcon } from './Icons'
 
 const NAV_ITEMS = [
   { id: 'about', label: 'About' },
-  { id: 'work', label: 'Work' },
-  { id: 'services', label: 'Services' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
+  { id: 'services', label: 'Services' },
   { id: 'contact', label: 'Contact' },
 ]
 
@@ -56,8 +58,7 @@ export function Navbar({ profile }) {
       <header className={`navbar ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="navbar-inner">
           <a href="#top" className="nav-brand" aria-label={`${profile.fullName} home`}>
-            {profile.brandMark}
-            <span className="nav-brand-dot">.</span>
+            <BrandLogo markSize={32} />
           </a>
 
           <nav aria-label="Primary navigation">
@@ -94,13 +95,8 @@ export function Navbar({ profile }) {
 
       <div className={`mobile-drawer ${menuOpen ? 'is-open' : ''}`} aria-hidden={!menuOpen}>
         <div className="mobile-drawer-top">
-          <a
-            href="#top"
-            className="nav-brand"
-            onClick={() => setMenuOpen(false)}
-          >
-            {profile.brandMark}
-            <span className="nav-brand-dot">.</span>
+          <a href="#top" className="nav-brand" onClick={() => setMenuOpen(false)}>
+            <BrandLogo markSize={34} showSubtitle subtitle={profile.tagline} />
           </a>
           <button
             type="button"
@@ -129,7 +125,7 @@ export function Navbar({ profile }) {
         </ul>
 
         <div className="mobile-drawer-meta">
-          <span>{profile.location}</span>
+          <span>{profile.motto}</span>
           <span>{profile.email}</span>
         </div>
       </div>

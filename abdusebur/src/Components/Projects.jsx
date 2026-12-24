@@ -16,14 +16,14 @@ export function Projects({ projects, onSelectProject }) {
       : projects.filter((p) => p.category === activeCategory)
 
   return (
-    <section id="work" className="section">
+    <section id="projects" className="section">
       <div className="container">
         <div ref={ref} className={`reveal ${visible ? 'is-visible' : ''}`}>
           <div className="work-header">
             <div>
-              <span className="eyebrow">Selected Work</span>
+              <span className="eyebrow">Projects</span>
               <h2 className="section-heading">
-                Products built with <span className="serif-italic">precision.</span>
+                Products built with <span className="brand-accent-text">precision.</span>
               </h2>
             </div>
 
