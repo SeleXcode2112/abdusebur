@@ -2255,6 +2255,402 @@ button {
   }
 }
 
+/* ==========================================================================
+   SUBTLE HOVER & MICRO-INTERACTION POLISH
+   ========================================================================== */
+.brand-lockup-mark {
+  transition: transform 0.3s var(--ease-out), filter 0.3s var(--ease-out);
+}
+
+.nav-brand:hover .brand-lockup-mark {
+  transform: translateY(-1px) scale(1.03);
+  filter: drop-shadow(0 6px 14px rgba(56, 189, 248, 0.32));
+}
+
+.nav-cta svg,
+.btn svg,
+.social-row svg,
+.credential-link svg {
+  transition: transform 0.25s var(--ease-out);
+}
+
+.nav-cta:hover svg,
+.social-row:hover svg,
+.credential-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.availability-pill {
+  transition: border-color 0.25s var(--ease-out), background-color 0.25s var(--ease-out);
+}
+
+.availability-pill:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  background-color: rgba(11, 31, 68, 0.8);
+}
+
+/* About — subtle interactive vibration on profile image hover */
+@keyframes portraitVibrate {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1.02); }
+  15% { transform: translate(-2px, 1px) rotate(-0.45deg) scale(1.02); }
+  30% { transform: translate(2px, -1px) rotate(0.45deg) scale(1.02); }
+  45% { transform: translate(-1.5px, -1px) rotate(-0.3deg) scale(1.02); }
+  60% { transform: translate(1.5px, 1px) rotate(0.3deg) scale(1.02); }
+  75% { transform: translate(-1px, 0.5px) rotate(-0.15deg) scale(1.02); }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1.02); }
+}
+
+.portrait-frame {
+  transition: border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+
+.portrait-frame:hover {
+  border-color: rgba(56, 189, 248, 0.52);
+  box-shadow: 0 22px 52px rgba(37, 99, 235, 0.22);
+}
+
+.portrait-frame img {
+  transition: transform 0.35s var(--ease-out);
+  will-change: transform;
+}
+
+.portrait-frame:hover img {
+  animation: portraitVibrate 0.45s ease-in-out 1 both;
+}
+
+.principle-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 0.25s var(--ease-out),
+    background-color 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out);
+}
+
+.principle-card:hover {
+  border-color: rgba(56, 189, 248, 0.38);
+  background-color: rgba(11, 31, 68, 0.62);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(5, 13, 30, 0.45);
+}
+
+.about-stats > div {
+  transition: transform 0.25s var(--ease-out);
+}
+
+.about-stats > div:hover {
+  transform: translateY(-2px);
+}
+
+/* Skills — matching left/top accent bar glide & tactile elevation */
+.skill-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 0.28s var(--ease-out),
+    background-color 0.28s var(--ease-out),
+    transform 0.28s var(--ease-out),
+    box-shadow 0.28s var(--ease-out);
+}
+
+.skill-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--brand-gradient);
+  opacity: 0;
+  transform: scaleY(0.45);
+  transition: opacity 0.28s var(--ease-out), transform 0.32s var(--ease-out);
+}
+
+.skill-card:hover {
+  border-color: rgba(56, 189, 248, 0.42);
+  background:
+    radial-gradient(circle at 92% 8%, rgba(37, 99, 235, 0.2), transparent 58%),
+    rgba(11, 31, 68, 0.72);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 42px rgba(5, 13, 30, 0.6);
+}
+
+.skill-card:hover::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.skill-card:hover .skill-group-title {
+  color: var(--accent);
+}
+
+.skill-group-title {
+  transition: color 0.25s var(--ease-out);
+}
+
+.skill-chip {
+  transition:
+    transform 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out);
+}
+
+.skill-chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.6);
+  background-color: rgba(37, 99, 235, 0.26);
+  color: var(--light);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+}
+
+.skill-chip:hover .skill-dot {
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
+}
+
+/* Projects — crisp card lift, accent underline, title highlight */
+.project-card {
+  position: relative;
+  padding: 0.75rem 0.75rem 1.05rem;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  transition:
+    transform 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out),
+    background-color 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out);
+}
+
+.project-card::after {
+  content: '';
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--brand-gradient);
+  opacity: 0;
+  transform: scaleX(0.35);
+  transition: opacity 0.3s var(--ease-out), transform 0.32s var(--ease-out);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.32);
+  background-color: rgba(11, 31, 68, 0.42);
+  box-shadow: 0 20px 46px rgba(5, 13, 30, 0.58);
+}
+
+.project-card:hover::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.project-card:hover .project-title {
+  color: var(--accent);
+}
+
+.project-title {
+  transition: color 0.25s var(--ease-out);
+}
+
+.tag {
+  transition:
+    border-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out);
+}
+
+.project-card:hover .tag {
+  border-color: rgba(56, 189, 248, 0.32);
+  background-color: rgba(37, 99, 235, 0.16);
+  color: var(--light);
+}
+
+/* Timeline & Credentials */
+.timeline-item {
+  position: relative;
+  padding-inline: 0.5rem;
+  border-radius: 6px;
+  transition: background-color 0.25s var(--ease-out), padding-left 0.28s var(--ease-out);
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  width: 2px;
+  border-radius: 999px;
+  background: var(--brand-gradient);
+  opacity: 0;
+  transform: scaleY(0.5);
+  transition: opacity 0.25s var(--ease-out), transform 0.28s var(--ease-out);
+}
+
+.timeline-item:hover {
+  background-color: rgba(37, 99, 235, 0.055);
+  padding-left: 1.15rem;
+}
+
+.timeline-item:hover::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.credential-card {
+  transition:
+    border-color 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out);
+}
+
+.credential-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(37, 99, 235, 0.14);
+}
+
+/* Services */
+.service-trigger {
+  padding-inline: 0.35rem;
+  border-radius: 8px;
+  transition: background-color 0.25s var(--ease-out), padding-left 0.25s var(--ease-out);
+}
+
+.service-trigger:hover {
+  background-color: rgba(37, 99, 235, 0.06);
+  padding-left: 0.75rem;
+}
+
+/* Contact — matching accent bars & interactive card lift */
+.email-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 0.26s var(--ease-out),
+    background-color 0.26s var(--ease-out),
+    transform 0.26s var(--ease-out),
+    box-shadow 0.26s var(--ease-out);
+}
+
+.email-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--brand-gradient);
+  opacity: 0;
+  transform: scaleY(0.45);
+  transition: opacity 0.25s var(--ease-out), transform 0.28s var(--ease-out);
+}
+
+.email-card:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  background-color: rgba(11, 31, 68, 0.78);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(5, 13, 30, 0.52);
+}
+
+.email-card:hover::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.social-row {
+  position: relative;
+  padding-inline: 0.4rem;
+  border-radius: 6px;
+  transition:
+    background-color 0.25s var(--ease-out),
+    padding-left 0.26s var(--ease-out),
+    padding-right 0.26s var(--ease-out),
+    color 0.25s var(--ease-out);
+}
+
+.social-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65rem;
+  bottom: 0.65rem;
+  width: 2px;
+  border-radius: 999px;
+  background: var(--brand-gradient);
+  opacity: 0;
+  transform: scaleY(0.4);
+  transition: opacity 0.24s var(--ease-out), transform 0.26s var(--ease-out);
+}
+
+.social-row:hover {
+  background-color: rgba(37, 99, 235, 0.075);
+  padding-left: 1rem;
+  padding-right: 0.55rem;
+  color: var(--accent);
+}
+
+.social-row:hover::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.contact-form-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 0.28s var(--ease-out),
+    box-shadow 0.28s var(--ease-out),
+    transform 0.28s var(--ease-out);
+}
+
+.contact-form-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--brand-gradient);
+  opacity: 0;
+  transform: scaleX(0.35);
+  transition: opacity 0.3s var(--ease-out), transform 0.32s var(--ease-out);
+}
+
+.contact-form-card:hover,
+.contact-form-card:focus-within {
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 20px 48px rgba(5, 13, 30, 0.55);
+  transform: translateY(-2px);
+}
+
+.contact-form-card:hover::before,
+.contact-form-card:focus-within::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.field input:hover,
+.field textarea:hover {
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+.back-to-top svg {
+  transition: transform 0.22s var(--ease-out);
+}
+
+.back-to-top:hover svg {
+  transform: translateY(-2px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
