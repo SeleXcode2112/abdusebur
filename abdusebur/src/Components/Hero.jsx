@@ -4,7 +4,7 @@ export function Hero({ profile }) {
   const { hero, availability, role, location, tagline } = profile
 
   return (
-    <section id="top" className="hero">
+    <section id="home" className="hero">
       <div className="hero-backdrop" aria-hidden="true" />
 
       {/* Subtle sweeping geometric ribbon echoing the official Abdusebur banner */}

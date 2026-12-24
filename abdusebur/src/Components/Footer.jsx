@@ -48,8 +48,8 @@ export function Footer({ profile, theme = 'light' }) {
             {city} · {time}
           </span>
 
-          <a href="#top" className="back-to-top" aria-label="Back to top">
-            Top
+          <a href="#home" className="back-to-top" aria-label="Back to home">
+            Home
             <ArrowUp size={13} />
           </a>
         </div>

@@ -88,7 +88,7 @@ export function Navbar({ profile, theme = 'light', onToggleTheme }) {
     <>
       <header className={`navbar ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="navbar-inner">
-          <a href="#top" className="nav-brand" aria-label={`${profile.fullName} home`}>
+          <a href="#home" className="nav-brand" aria-label={`${profile.fullName} home`}>
             <BrandLogo markSize={32} variant={theme} />
           </a>
 
@@ -140,7 +140,7 @@ export function Navbar({ profile, theme = 'light', onToggleTheme }) {
 
       <div className={`mobile-drawer ${menuOpen ? 'is-open' : ''}`} aria-hidden={!menuOpen}>
         <div className="mobile-drawer-top">
-          <a href="#top" className="nav-brand" onClick={() => setMenuOpen(false)}>
+          <a href="#home" className="nav-brand" onClick={() => setMenuOpen(false)}>
             <BrandLogo
               markSize={34}
               showSubtitle
