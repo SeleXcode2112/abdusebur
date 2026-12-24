@@ -93,12 +93,6 @@ export const portfolioData = {
           detail: 'Responsive speed, sharp visual hierarchy, and reliable end-to-end execution.',
         },
       ],
-      stats: [
-        { value: '5+', label: 'Years building software' },
-        { value: '28+', label: 'Products & systems shipped' },
-        { value: '99.9%', label: 'Target uptime mindset' },
-        { value: '14', label: 'Happy clients & teams' },
-      ],
     },
     email: 'hello@abdusebur.dev',
     resumeUrl: '#contact', // Replace with '/resume.pdf' or Google Drive URL
@@ -372,17 +366,6 @@ export const portfolioData = {
       highlights: [
         'Senior capstone project focused on real-time collaborative web tooling with Node.js and React.',
       ],
-    },
-    {
-      id: 'edu-2',
-      type: 'education',
-      period: 'Ongoing',
-      role: 'Continuous Certifications & Specialization',
-      organization: 'AWS · Full-Stack Architecture · Web Accessibility',
-      location: 'Online',
-      summary:
-        'Regularly deepening expertise in cloud-native infrastructure, database internals, and accessible interface engineering.',
-      highlights: [],
     },
   ],
 

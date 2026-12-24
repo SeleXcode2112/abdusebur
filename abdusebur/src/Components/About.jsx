@@ -58,15 +58,6 @@ export function About({ profile }) {
                 </div>
               ))}
             </div>
-
-            <div className="about-stats">
-              {about.stats.map((stat) => (
-                <div key={stat.label}>
-                  <div className="stat-value">{stat.value}</div>
-                  <div className="stat-label">{stat.label}</div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </div>

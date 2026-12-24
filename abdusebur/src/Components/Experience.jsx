@@ -1,19 +1,8 @@
-import { useState } from 'react'
 import { useReveal } from '../hooks/useReveal'
 import { ArrowUpRight, AwardIcon } from './Icons'
 
-const TABS = [
-  { id: 'all', label: 'All' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'education', label: 'Education' },
-]
-
 export function Experience({ timeline, credentials = [] }) {
-  const [filter, setFilter] = useState('all')
   const [ref, visible] = useReveal()
-
-  const items =
-    filter === 'all' ? timeline : timeline.filter((entry) => entry.type === filter)
 
   return (
     <section id="experience" className="section">
@@ -39,26 +28,11 @@ export function Experience({ timeline, credentials = [] }) {
               A track record of shipping production software, collaborating closely
               with designers and founders, and continually refining core craft.
             </p>
-
-            <div className="timeline-tabs" role="tablist" aria-label="Filter timeline">
-              {TABS.map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={filter === tab.id}
-                  className={`filter-btn ${filter === tab.id ? 'is-active' : ''}`}
-                  onClick={() => setFilter(tab.id)}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
           </div>
 
           <div>
             <div className="timeline-list">
-              {items.map((entry) => (
+              {timeline.map((entry) => (
                 <article key={entry.id} className="timeline-item">
                   <div className="timeline-meta">
                     <span className="timeline-period">{entry.period}</span>
