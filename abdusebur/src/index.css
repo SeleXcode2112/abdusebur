@@ -2293,15 +2293,10 @@ button {
   background-color: rgba(11, 31, 68, 0.8);
 }
 
-/* About — subtle interactive vibration on profile image hover */
-@keyframes portraitVibrate {
-  0% { transform: translate(0, 0) rotate(0deg) scale(1.02); }
-  15% { transform: translate(-2px, 1px) rotate(-0.45deg) scale(1.02); }
-  30% { transform: translate(2px, -1px) rotate(0.45deg) scale(1.02); }
-  45% { transform: translate(-1.5px, -1px) rotate(-0.3deg) scale(1.02); }
-  60% { transform: translate(1.5px, 1px) rotate(0.3deg) scale(1.02); }
-  75% { transform: translate(-1px, 0.5px) rotate(-0.15deg) scale(1.02); }
-  100% { transform: translate(0, 0) rotate(0deg) scale(1.02); }
+/* About — smooth subtle zoom-in / zoom-out pulse on profile image hover */
+@keyframes portraitZoomPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.048); }
 }
 
 .portrait-frame {
@@ -2314,12 +2309,12 @@ button {
 }
 
 .portrait-frame img {
-  transition: transform 0.35s var(--ease-out);
+  transition: transform 0.4s var(--ease-out);
   will-change: transform;
 }
 
 .portrait-frame:hover img {
-  animation: portraitVibrate 0.45s ease-in-out 1 both;
+  animation: portraitZoomPulse 1.5s ease-in-out infinite;
 }
 
 .principle-card {
