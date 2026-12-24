@@ -1,7 +1,7 @@
-import projectCommerceImg from '../assets/project-commerce.jpg'
-import projectFintechImg from '../assets/project-fintech.jpg'
-import projectLogisticsImg from '../assets/project-logistics.jpg'
-import projectSystemsImg from '../assets/project-systems.jpg'
+import profileImg from '../assets/profile.jpg'
+import projectChatgptImg from '../assets/project-chatgpt.png'
+import projectForumImg from '../assets/project-forum.png'
+import projectNetflixImg from '../assets/project-netflix.png'
 
 /**
  * ============================================================================
@@ -67,12 +67,13 @@ export const portfolioData = {
       headingLead: 'Engineering with precision and',
       headingAccent: 'purposeful innovation.',
       /**
-       * To use Abdusebur's real portrait:
-       * 1. Place the photo at `src/assets/abdusebur.jpg`
-       * 2. Add `import portraitImg from '../assets/abdusebur.jpg'` at top
-       * 3. Set `portraitImage: portraitImg`
+       * To add Abdusebur's real profile photo:
+       * 1. Save the image to `abdusebur/src/assets/profile.jpg` (or .png / .webp)
+       * 2. Uncomment the import below (or add it at the top of this file):
+       *    import profileImg from '../assets/profile.jpg'
+       * 3. Set `portraitImage: profileImg`
        */
-      portraitImage: null,
+      portraitImage: profileImg,
       portraitCaption: 'Abdusebur — Developer · Innovator',
       paragraphs: [
         'I am a software and web developer focused on the intersection of clean systems architecture and thoughtful user experience. Guided by the motto Build. Innovate. Inspire., I help teams turn ambitious ideas into reliable, high-performing products shipped to real users.',
@@ -110,208 +111,111 @@ export const portfolioData = {
   },
 
   /**
-   * Projects shown in Selected Work.
-   * `coverImage` displays the bundled studio visuals for projects 01–04.
-   * Swap with screenshots or imported images anytime.
+   * Projects shown in the Projects section.
+   * Replace liveUrl / repoUrl with the deployed URLs and GitHub repositories.
    */
   projects: [
     {
-      id: 'kinetix-treasury',
+      id: 'evangadi-forum',
       index: '01',
-      title: 'Kinetix Treasury',
-      subtitle: 'Real-time multi-currency cash flow & reconciliation platform',
+      title: 'AI powered EvangadiForum',
+      subtitle:
+        'A full-stack developer Q&A community platform enabling authenticated users to ask technical questions, post answers, and browse discussions.',
       category: 'Full-Stack',
       year: '2026',
-      client: 'Kinetix Financial Labs',
-      role: 'Lead Full-Stack Developer',
-      duration: '14 Weeks',
+      client: 'Community Platform',
+      role: 'Full-Stack Developer',
+      duration: 'Featured Build',
       coverKey: 'fintech',
-      coverImage: projectFintechImg,
+      coverImage: projectForumImg,
       liveUrl: 'https://example.com',
       repoUrl: 'https://github.com/',
       summary:
-        'A unified financial workspace enabling growing businesses to track multi-currency balances, forecast 90-day runway, and automate bank reconciliation.',
+        'A full-stack developer Q&A community platform enabling authenticated users to ask technical questions, post answers, and browse discussions — enhanced with AI-assisted workflows.',
       challenge:
-        'Finance teams relied on fragmented spreadsheets across four regional banks, causing delayed close cycles and frequent manual reconciliation errors.',
+        'Developers needed a structured, distraction-free space to ask technical questions, share verified solutions, and search prior discussions without losing thread context.',
       solution:
-        'Engineered an event-driven ingestion pipeline feeding a PostgreSQL ledger with strict idempotency guarantees, paired with a responsive React dashboard featuring instant filtering and keyboard-first workflows.',
+        'Built an authenticated React frontend connected to a Node.js and Express REST API backed by a relational MySQL schema for users, questions, and answers.',
       highlights: [
-        'Automated matching engine reconciling 94% of incoming transactions without manual intervention',
-        'Role-based access control, immutable audit trails, and encrypted webhook verification',
-        'Virtualized ledger views rendering 50,000+ rows smoothly at 60fps',
+        'JWT-based authentication guarding question creation and answer submission',
+        'Structured relational MySQL tables linking developers, threads, and responses',
+        'Clean REST API powering real-time browsing, filtering, and thread detail views',
       ],
       metrics: [
-        { value: '68%', label: 'Faster monthly close' },
-        { value: '<120ms', label: 'Median API latency' },
-        { value: '$14M+', label: 'Monthly volume tracked' },
+        { value: 'Full-Stack', label: 'Architecture' },
+        { value: 'MySQL', label: 'Relational storage' },
+        { value: 'AI + Q&A', label: 'Core experience' },
       ],
-      stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'Docker'],
+      stack: ['React', 'Node.js', 'Express', 'MySQL', 'REST API'],
       featured: true,
     },
     {
-      id: 'meridian-freight',
+      id: 'chatgpt-ai-web-app',
       index: '02',
-      title: 'Meridian Freight',
-      subtitle: 'Live corridor routing & fleet dispatch control system',
+      title: 'ChatGPT AI Web App',
+      subtitle:
+        'An AI-powered conversational web application built to deliver prompt-based assistance through a clean chat interface and backend API integration.',
       category: 'Full-Stack',
       year: '2026',
-      client: 'Meridian Logistics Group',
-      role: 'Full-Stack Engineer',
-      duration: '12 Weeks',
-      coverKey: 'logistics',
-      coverImage: projectLogisticsImg,
+      client: 'Personal / Client Build',
+      role: 'Full-Stack Developer',
+      duration: 'Featured Build',
+      coverKey: 'systems',
+      coverImage: projectChatgptImg,
       liveUrl: 'https://example.com',
       repoUrl: 'https://github.com/',
       summary:
-        'An operational dispatch console connecting regional warehouse hubs, live vehicle telemetry, and automated shipment milestone notifications.',
+        'An AI-powered conversational web application built to deliver prompt-based assistance through a clean chat interface and backend API integration.',
       challenge:
-        'Dispatchers lacked a single live view of corridor bottlenecks and depended on phone calls for shipment handoffs, driving unpredictable delivery windows.',
+        'Delivering fast, intuitive AI assistance requires a distraction-free chat experience while keeping API keys, prompt formatting, and conversation data safely handled server-side.',
       solution:
-        'Built a WebSocket-backed dispatch board with resilient offline-first driver check-ins, automated delay alerts, and clean route-cost comparisons.',
+        'Paired a responsive React chat interface with a dedicated Node.js and Express backend exchanging structured JSON payloads via REST APIs and storing conversations in MySQL.',
       highlights: [
-        'Real-time shipment timeline synced across web ops console and low-bandwidth mobile views',
-        'Smart alert rules escalating stalled corridors and customs delays automatically',
-        'Exportable manifest PDFs and SLA performance summaries for enterprise shippers',
+        'Clean prompt-and-response chat UI optimized for desktop and mobile reading',
+        'Secure backend API proxy managing JSON requests and error handling gracefully',
+        'MySQL persistence for structured conversation history and user sessions',
       ],
       metrics: [
-        { value: '31%', label: 'Drop in missed ETAs' },
-        { value: '420+', label: 'Active fleet units' },
-        { value: '99.94%', label: 'Sync reliability' },
+        { value: 'REST + JSON', label: 'API layer' },
+        { value: 'MySQL', label: 'Persistence' },
+        { value: 'AI Chat', label: 'Interface' },
       ],
-      stack: ['React', 'Next.js', 'Express', 'PostgreSQL', 'WebSockets', 'AWS'],
+      stack: ['React', 'Node.js', 'Express', 'REST API', 'JSON', 'MySQL'],
       featured: true,
     },
     {
-      id: 'atelier-ui',
+      id: 'netflix-streaming-build',
       index: '03',
-      title: 'Atelier Commerce & UI',
-      subtitle: 'Headless storefront & multi-brand component system',
+      title: 'Netflix Streaming Build',
+      subtitle:
+        'An entertainment-platform build showcasing dynamic media discovery, responsive poster rows, and modern streaming-style interfaces.',
       category: 'Frontend',
       year: '2025',
-      client: 'Atelier Collective',
-      role: 'Senior Frontend Developer',
-      duration: '9 Weeks',
+      client: 'Frontend Showcase',
+      role: 'Frontend Developer',
+      duration: 'Featured Build',
       coverKey: 'commerce',
-      coverImage: projectCommerceImg,
+      coverImage: projectNetflixImg,
       liveUrl: 'https://example.com',
       repoUrl: 'https://github.com/',
       summary:
-        'A modern e-commerce architecture paired with an accessible, token-driven React component library shared across three sister brands.',
+        'An entertainment-platform build showcasing dynamic media discovery, responsive poster rows, and modern streaming-style interfaces.',
       challenge:
-        'Slow legacy storefront templates hurt mobile conversion and made every seasonal campaign require weeks of duplicated front-end work.',
+        'Recreating a cinematic streaming browsing experience demands smooth horizontal rows, dynamic remote catalog loading, and crisp layout responsiveness across every screen size.',
       solution:
-        'Architected a modular design system with strict WCAG AA contrast, zero-layout-shift media loading, instant client-side cart state, and clean CMS-driven landing blocks.',
+        'Developed a component-driven React interface consuming live JSON catalog endpoints via REST APIs, styled with custom CSS for dark hero banners and scrollable poster collections.',
       highlights: [
-        '42 accessible, documented UI primitives with keyboard navigation and RTL readiness',
-        'Responsive showcase sections with smooth hardware-accelerated transitions',
-        'Edge-cached catalog pages and optimistic checkout updates',
+        'Dynamic hero showcase pulling featured media metadata from REST API endpoints',
+        'Horizontally scrollable, responsive poster rows grouped by genre and category',
+        'Clean CSS hover states and mobile-ready layout across phones, tablets, and desktops',
       ],
       metrics: [
-        { value: '98', label: 'Lighthouse Performance' },
-        { value: '+24%', label: 'Mobile checkout lift' },
-        { value: '3×', label: 'Faster campaign launch' },
+        { value: 'REST + JSON', label: 'Media feed' },
+        { value: 'Responsive', label: 'Poster rows' },
+        { value: 'React UI', label: 'Architecture' },
       ],
-      stack: ['React', 'TypeScript', 'Vite', 'Storybook', 'CSS Modules', 'Cloudflare'],
+      stack: ['React', 'JavaScript', 'CSS', 'REST API', 'JSON'],
       featured: true,
-    },
-    {
-      id: 'pulsegrid-ops',
-      index: '04',
-      title: 'PulseGrid Observability',
-      subtitle: 'Lightweight API tracing & uptime monitor for engineering teams',
-      category: 'Systems',
-      year: '2025',
-      client: 'Internal / Open Source',
-      role: 'Creator & Architect',
-      duration: '10 Weeks',
-      coverKey: 'systems',
-      coverImage: projectSystemsImg,
-      liveUrl: 'https://example.com',
-      repoUrl: 'https://github.com/',
-      summary:
-        'A self-hostable observability platform providing request latency histograms, structured log search, and multi-region health checks with minimal overhead.',
-      challenge:
-        'Small engineering teams needed dependable API visibility without paying steep per-seat enterprise observability pricing.',
-      solution:
-        'Designed a compact ingestion service with batched writes, rolling time-series aggregation, and a calm dark navy interface built for incident triage.',
-      highlights: [
-        'Sub-second search across structured request traces and error fingerprints',
-        'Single-command Docker Compose deployment for effortless self-hosting',
-        'Configurable webhook, email, and Telegram alerting with smart deduplication',
-      ],
-      metrics: [
-        { value: '18k/s', label: 'Events ingested' },
-        { value: '45MB', label: 'Collector memory' },
-        { value: '620+', label: 'GitHub stars (placeholder)' },
-      ],
-      stack: ['Go', 'React', 'ClickHouse', 'Docker', 'Nginx', 'GitHub Actions'],
-      featured: true,
-    },
-    {
-      id: 'sable-booking',
-      index: '05',
-      title: 'Sable Studio Booking',
-      subtitle: 'Scheduling, deposits & client portal for creative spaces',
-      category: 'Frontend',
-      year: '2024',
-      client: 'Sable Creative Spaces',
-      role: 'Lead Developer',
-      duration: '6 Weeks',
-      coverKey: 'commerce',
-      coverImage: null,
-      liveUrl: 'https://example.com',
-      repoUrl: 'https://github.com/',
-      summary:
-        'A streamlined studio booking experience combining visual room calendars, instant deposit checkout, and automated prep reminders.',
-      challenge:
-        'Manual DM and spreadsheet bookings caused double-booked slots and inconsistent deposit collection.',
-      solution:
-        'Delivered an intuitive calendar-first interface integrated with timezone-safe slot locking and automated confirmation emails.',
-      highlights: [
-        'Optimistic slot holding preventing concurrent double bookings',
-        'Self-serve client rescheduling portal with policy enforcement',
-        'Clean mobile-first flow converting 80% of inquiries on phones',
-      ],
-      metrics: [
-        { value: '0', label: 'Double bookings' },
-        { value: '2.1×', label: 'Online booking share' },
-        { value: '1.1s', label: 'First contentful paint' },
-      ],
-      stack: ['React', 'Tailwind CSS', 'Node.js', 'Prisma', 'PostgreSQL'],
-      featured: false,
-    },
-    {
-      id: 'verve-api-kit',
-      index: '06',
-      title: 'Verve Auth & API Core',
-      subtitle: 'Production starter kit for multi-tenant SaaS backends',
-      category: 'Systems',
-      year: '2024',
-      client: 'Client Accelerator',
-      role: 'Backend Architect',
-      duration: '5 Weeks',
-      coverKey: 'systems',
-      coverImage: null,
-      liveUrl: 'https://example.com',
-      repoUrl: 'https://github.com/',
-      summary:
-        'A battle-tested backend foundation featuring tenant isolation, OAuth/JWT rotation, rate limiting, and automated OpenAPI specs.',
-      challenge:
-        'Early-stage teams repeatedly spent their first month rebuilding auth, permissions, and billing webhooks before shipping core features.',
-      solution:
-        'Packaged clean modular services with strict integration tests, structured logging, and reproducible local development containers.',
-      highlights: [
-        'Zero-downtime migration workflows and seeded staging environments',
-        'Fine-grained RBAC guards and sliding-window API rate limits',
-        'End-to-end typed client SDK generated directly from OpenAPI schema',
-      ],
-      metrics: [
-        { value: '3 wks', label: 'Saved per launch' },
-        { value: '96%', label: 'Core test coverage' },
-        { value: '5', label: 'Apps powered' },
-      ],
-      stack: ['TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'Docker', 'Playwright'],
-      featured: false,
     },
   ],
 
@@ -348,24 +252,72 @@ export const portfolioData = {
 
   skillGroups: [
     {
-      category: 'Frontend',
-      items: ['React 19', 'TypeScript', 'Next.js', 'JavaScript (ES2024)', 'HTML5 / Semantic Markup', 'CSS / Design Systems', 'Vite', 'Framer Motion'],
+      category: 'Frontend Development',
+      description: 'Building responsive, interactive, and accessible user interfaces.',
+      items: [
+        'HTML',
+        'CSS',
+        'Bootstrap',
+        'JavaScript',
+        'React',
+        'Next.js',
+        'JSX',
+        'jQuery',
+        'JSON',
+      ],
     },
     {
-      category: 'Backend & Data',
-      items: ['Node.js', 'Express', 'Go', 'Python', 'PostgreSQL', 'MongoDB', 'Redis', 'Prisma / SQL'],
+      category: 'Backend Development',
+      description: 'Developing application logic, APIs, and server-side functionality.',
+      items: [
+        'Node.js',
+        'Express',
+        'NestJS',
+        'REST API',
+        'API',
+        'PHP',
+        'Java',
+      ],
     },
     {
-      category: 'Infrastructure & Tools',
-      items: ['Git & GitHub Actions', 'Docker', 'AWS', 'Linux / Nginx', 'Cloudflare', 'Playwright / Vitest', 'REST & WebSockets', 'OpenAPI'],
+      category: 'Database Management',
+      description: 'Structuring, managing, and querying application data.',
+      items: ['PostgreSQL', 'MongoDB', 'MySQL'],
     },
     {
-      category: 'Craft & Collaboration',
-      items: ['System Architecture', 'UI/UX Implementation', 'Accessibility (WCAG)', 'Performance Profiling', 'Technical Writing', 'Agile Delivery'],
+      category: 'DevOps & Cloud Engineering',
+      description:
+        'Understanding deployment workflows, infrastructure, automation, and application delivery.',
+      items: [
+        'Git & GitHub',
+        'Linux',
+        'Docker',
+        'CI/CD Pipelines',
+        'GitHub Actions',
+        'Cloud Deployment',
+        'Server Management',
+        'Nginx',
+        'Environment Configuration',
+        'Monitoring',
+      ],
     },
   ],
 
   timeline: [
+    {
+      id: 'exp-evangadi',
+      type: 'experience',
+      period: '6 Months',
+      role: 'AI-Powered Full-Stack Web App Development (6 Months)',
+      organization: 'Evangadi Tech',
+      location: 'Intensive Bootcamp',
+      summary:
+        'Intensive hands-on engineering training covering frontend development, Node.js/Express REST APIs, relational/NoSQL databases, and AI-powered web workflows.',
+      highlights: [
+        'Completed end-to-end full-stack web application projects',
+        'Earned verified Evangadi Certificate upon completion',
+      ],
+    },
     {
       id: 'exp-1',
       type: 'experience',
@@ -431,6 +383,17 @@ export const portfolioData = {
       summary:
         'Regularly deepening expertise in cloud-native infrastructure, database internals, and accessible interface engineering.',
       highlights: [],
+    },
+  ],
+
+  credentials: [
+    {
+      id: 'cred-evangadi',
+      title: 'Evangadi Certificate — AI Powered Full-Stack Web App Development',
+      issuer: 'Evangadi Tech',
+      description:
+        'Verified completion credential for the 6-month AI-powered Full-Stack Web App Development program.',
+      verifyUrl: null, // Optional: add certificate URL or '/certificate.pdf'
     },
   ],
 

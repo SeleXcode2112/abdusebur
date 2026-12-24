@@ -135,3 +135,22 @@ export function DownloadIcon({ size = 15, className = '' }) {
     </svg>
   )
 }
+
+export function ImageIcon({ size = 24, className = '' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className} {...base}>
+      <rect x="3" y="3" width="18" height="18" rx="3" />
+      <circle cx="9" cy="9" r="1.8" />
+      <path d="m21 15-4.5-4.5L7 20" />
+    </svg>
+  )
+}
+
+export function AwardIcon({ size = 20, className = '' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className} {...base}>
+      <circle cx="12" cy="8.5" r="5.5" />
+      <path d="M8.5 13.5 7 21l5-2.6L17 21l-1.5-7.5" />
+    </svg>
+  )
+}

@@ -1,8 +1,8 @@
 import { useReveal } from '../hooks/useReveal'
-import { BrandMark } from './BrandLogo'
+import { ImageIcon } from './Icons'
 
 export function About({ profile }) {
-  const { about, location, motto } = profile
+  const { about } = profile
   const [ref, visible] = useReveal()
 
   return (
@@ -13,29 +13,24 @@ export function About({ profile }) {
           className={`about-grid reveal ${visible ? 'is-visible' : ''}`}
         >
           <div>
-            <div className="portrait-frame">
-              {about.portraitImage ? (
+            {about.portraitImage ? (
+              <div className="portrait-frame">
                 <img src={about.portraitImage} alt={about.portraitCaption} />
-              ) : (
-                <div className="portrait-monogram-wrap">
-                  <span className="portrait-crosshair tl" aria-hidden="true" />
-                  <span className="portrait-crosshair tr" aria-hidden="true" />
-                  <span className="portrait-crosshair bl" aria-hidden="true" />
-                  <span className="portrait-crosshair br" aria-hidden="true" />
-                  <div className="portrait-brand-stack">
-                    <BrandMark size={136} />
-                    <div className="portrait-brand-name">
-                      <span>A</span>bdusebur
-                    </div>
-                    <div className="portrait-brand-motto">{motto}</div>
+              </div>
+            ) : (
+              <div className="portrait-frame portrait-frame--empty">
+                <div className="portrait-empty-content">
+                  <div className="portrait-empty-icon">
+                    <ImageIcon size={24} />
                   </div>
-                  <div className="portrait-monogram-note">
-                    <span>Identity Slot</span>
-                    <span>{location.split(',')[0]}</span>
-                  </div>
+                  <p className="portrait-empty-title">Profile photo</p>
+                  <p className="portrait-empty-hint">
+                    Add your photo at <code>src/assets/profile.jpg</code> and set{' '}
+                    <code>portraitImage</code> in <code>src/data/portfolioData.js</code>.
+                  </p>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
             <div className="portrait-caption">
               <span>{about.portraitCaption}</span>
               <span>01 / Bio</span>

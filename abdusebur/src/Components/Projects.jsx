@@ -3,12 +3,12 @@ import { useReveal } from '../hooks/useReveal'
 import { ArrowUpRight, GridIcon, ListIcon } from './Icons'
 import { ProjectArtwork } from './ProjectArtwork'
 
-const CATEGORIES = ['All', 'Full-Stack', 'Frontend', 'Systems']
-
 export function Projects({ projects, onSelectProject }) {
   const [activeCategory, setActiveCategory] = useState('All')
   const [viewMode, setViewMode] = useState('grid')
   const [ref, visible] = useReveal()
+
+  const categories = ['All', ...new Set(projects.map((p) => p.category))]
 
   const filtered =
     activeCategory === 'All'
@@ -29,7 +29,7 @@ export function Projects({ projects, onSelectProject }) {
 
             <div className="work-controls">
               <div className="filter-group" role="tablist" aria-label="Filter projects by category">
-                {CATEGORIES.map((cat) => (
+                {categories.map((cat) => (
                   <button
                     key={cat}
                     type="button"

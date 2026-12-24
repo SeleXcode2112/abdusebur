@@ -17,27 +17,57 @@ export function Navbar({ profile }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36)
+    let ticking = false
+
+    const updateActiveSection = () => {
+      const scrollY = window.scrollY
+      const viewportHeight = window.innerHeight
+      const docHeight = document.documentElement.scrollHeight
+      const triggerY = scrollY + Math.max(120, viewportHeight * 0.32)
+
+      // Clear active underline while viewing the independent Hero section
+      const firstSection = document.getElementById(NAV_ITEMS[0].id)
+      if (firstSection && triggerY < firstSection.offsetTop) {
+        setActiveId('')
+        ticking = false
+        return
+      }
+
+      // Always activate Contact when scrolled to the bottom of the page
+      if (scrollY + viewportHeight >= docHeight - 6) {
+        setActiveId(NAV_ITEMS[NAV_ITEMS.length - 1].id)
+        ticking = false
+        return
+      }
+
+      let current = ''
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id)
+        if (!el) continue
+        if (el.offsetTop <= triggerY) {
+          current = item.id
+        }
+      }
+
+      setActiveId(current)
+      ticking = false
+    }
+
+    const onScroll = () => {
+      setScrolled(window.scrollY > 36)
+      if (!ticking) {
+        ticking = true
+        window.requestAnimationFrame(updateActiveSection)
+      }
+    }
+
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  useEffect(() => {
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(Boolean)
-    if (!sections.length) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveId(entry.target.id)
-        })
-      },
-      { rootMargin: '-40% 0px -50% 0px' },
-    )
-
-    sections.forEach((sec) => observer.observe(sec))
-    return () => observer.disconnect()
+    window.addEventListener('resize', updateActiveSection, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', updateActiveSection)
+    }
   }, [])
 
   useEffect(() => {
@@ -68,6 +98,8 @@ export function Navbar({ profile }) {
                   <a
                     href={`#${item.id}`}
                     className={`nav-link ${activeId === item.id ? 'is-active' : ''}`}
+                    aria-current={activeId === item.id ? 'location' : undefined}
+                    onClick={() => setActiveId(item.id)}
                   >
                     {item.label}
                   </a>

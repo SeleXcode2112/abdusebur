@@ -26,6 +26,9 @@ export function Skills({ skillGroups }) {
                 <div className="skill-card-head">
                   <span className="skill-card-index">0{idx + 1}</span>
                   <h3 className="skill-group-title">{group.category}</h3>
+                  {group.description && (
+                    <p className="skill-group-desc">{group.description}</p>
+                  )}
                 </div>
                 <ul className="skill-list">
                   {group.items.map((item) => (

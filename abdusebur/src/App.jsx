@@ -23,14 +23,17 @@ function App() {
       <Navbar profile={portfolioData.profile} />
 
       <main id="main-content">
-        <Hero profile={portfolioData.profile} brand={portfolioData.brand} />
+        <Hero profile={portfolioData.profile} />
         <About profile={portfolioData.profile} />
         <Skills skillGroups={portfolioData.skillGroups} />
         <Projects
           projects={portfolioData.projects}
           onSelectProject={setSelectedProject}
         />
-        <Experience timeline={portfolioData.timeline} />
+        <Experience
+          timeline={portfolioData.timeline}
+          credentials={portfolioData.credentials}
+        />
         <Services services={portfolioData.services} />
         <Contact
           profile={portfolioData.profile}
