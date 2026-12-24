@@ -15,13 +15,13 @@ import { portfolioData } from './data/portfolioData'
 const THEME_STORAGE_KEY = 'abdusebur-theme'
 
 function getInitialTheme() {
-  if (typeof window === 'undefined') return 'dark'
+  if (typeof window === 'undefined') return 'light'
   try {
-    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'light'
-      ? 'light'
-      : 'dark'
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark'
+      ? 'dark'
+      : 'light'
   } catch {
-    return 'dark'
+    return 'light'
   }
 }
 

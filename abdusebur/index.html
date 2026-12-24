@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0B1F44" />
+    <meta name="theme-color" content="#F8FAFC" />
     <meta
       name="description"
       content="Abdusebur — Portfolio · Developer · Innovator. Build. Innovate. Inspire."
@@ -29,7 +29,9 @@
       (function () {
         try {
           var saved = localStorage.getItem('abdusebur-theme');
-          if (saved === 'light') {
+          if (saved === 'dark') {
+            document.documentElement.removeAttribute('data-theme');
+          } else {
             document.documentElement.setAttribute('data-theme', 'light');
           }
         } catch (e) {}

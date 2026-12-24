@@ -11,7 +11,7 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact' },
 ]
 
-export function Navbar({ profile, theme = 'dark', onToggleTheme }) {
+export function Navbar({ profile, theme = 'light', onToggleTheme }) {
   const [scrolled, setScrolled] = useState(false)
   const [activeId, setActiveId] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)

@@ -15,7 +15,7 @@ function formatLocalTime(timeZone) {
   }
 }
 
-export function Footer({ profile, theme = 'dark' }) {
+export function Footer({ profile, theme = 'light' }) {
   const [time, setTime] = useState(() => formatLocalTime(profile.timezone))
   const year = new Date().getFullYear()
   const city = profile.location.split(',')[0]
