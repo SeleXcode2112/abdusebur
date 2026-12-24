@@ -5,6 +5,7 @@ import { Experience } from './Components/Experience'
 import { Footer } from './Components/Footer'
 import { Hero } from './Components/Hero'
 import { Navbar } from './Components/Navbar'
+import { PageLoader } from './Components/PageLoader'
 import { ProjectModal } from './Components/ProjectModal'
 import { Projects } from './Components/Projects'
 import { Services } from './Components/Services'
@@ -53,6 +54,8 @@ function App() {
 
   return (
     <>
+      <PageLoader />
+
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
