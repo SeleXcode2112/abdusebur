@@ -3132,6 +3132,354 @@ body,
   color: #0B1F44;
 }
 
+/* ==========================================================================
+   SPECIAL FEATURED CERTIFICATE — Interactive Animated Border
+   Works cleanly in both Light Mode (default) and Dark Mode.
+   ========================================================================== */
+@property --cert-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes certBorderSpin {
+  to {
+    --cert-angle: 360deg;
+  }
+}
+
+.credentials-showcase {
+  margin-top: clamp(3.5rem, 6vw, 4.75rem);
+  padding-top: clamp(2.5rem, 4.5vw, 3.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.credentials-showcase-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.6rem;
+}
+
+.credentials-showcase-note {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.credentials-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Outer interactive animated gradient border wrapper */
+.credential-shell {
+  position: relative;
+  border-radius: 20px;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--cert-angle),
+    rgba(37, 99, 235, 0.22) 0deg,
+    rgba(56, 189, 248, 0.92) 70deg,
+    rgba(37, 99, 235, 0.95) 130deg,
+    rgba(56, 189, 248, 0.16) 200deg,
+    rgba(37, 99, 235, 0.14) 280deg,
+    rgba(56, 189, 248, 0.78) 335deg,
+    rgba(37, 99, 235, 0.22) 360deg
+  );
+  animation: certBorderSpin 8s linear infinite;
+  transition:
+    transform 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
+  box-shadow:
+    0 18px 46px rgba(11, 31, 68, 0.28),
+    0 0 0 1px rgba(56, 189, 248, 0.08);
+}
+
+.credential-shell:hover {
+  transform: translateY(-5px);
+  animation-duration: 3.2s;
+  box-shadow:
+    0 28px 66px rgba(37, 99, 235, 0.28),
+    0 0 38px rgba(56, 189, 248, 0.26);
+}
+
+.credential-card--featured {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: none;
+  padding: clamp(2rem, 4.2vw, 3.25rem);
+  background:
+    radial-gradient(ellipse 60% 70% at 10% 18%, rgba(56, 189, 248, 0.14), transparent 62%),
+    radial-gradient(ellipse 55% 65% at 92% 84%, rgba(37, 99, 235, 0.18), transparent 60%),
+    linear-gradient(145deg, #091a3b 0%, #050d1e 100%);
+  box-shadow: inset 0 0 0 1px rgba(248, 250, 252, 0.06);
+}
+
+.credential-card--featured:hover {
+  transform: none;
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.16);
+}
+
+/* Inner subtle double-frame certificate corners */
+.cert-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: rgba(56, 189, 248, 0.42);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+  transition:
+    width 0.3s var(--ease-out),
+    height 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out);
+}
+
+.cert-corner--tl {
+  top: 16px;
+  left: 16px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+  border-top-left-radius: 6px;
+}
+
+.cert-corner--tr {
+  top: 16px;
+  right: 16px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+  border-top-right-radius: 6px;
+}
+
+.cert-corner--bl {
+  bottom: 16px;
+  left: 16px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+  border-bottom-left-radius: 6px;
+}
+
+.cert-corner--br {
+  bottom: 16px;
+  right: 16px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+  border-bottom-right-radius: 6px;
+}
+
+.credential-shell:hover .cert-corner {
+  width: 34px;
+  height: 34px;
+  border-color: #38BDF8;
+}
+
+/* Diagonal soft sheen sweep on hover */
+.cert-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 28%,
+    rgba(56, 189, 248, 0.09) 48%,
+    rgba(248, 250, 252, 0.08) 50%,
+    transparent 68%
+  );
+  transform: translateX(-110%);
+  transition: transform 0.85s var(--ease-out);
+}
+
+.credential-shell:hover .cert-sheen {
+  transform: translateX(110%);
+}
+
+.credential-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 3rem);
+}
+
+.credential-seal-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.credential-seal {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  padding: 6px;
+  background: var(--brand-gradient);
+  box-shadow: 0 12px 32px rgba(37, 99, 235, 0.34);
+  transition: transform 0.45s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+
+.credential-shell:hover .credential-seal {
+  transform: scale(1.06) rotate(-4deg);
+  box-shadow: 0 16px 40px rgba(56, 189, 248, 0.4);
+}
+
+.credential-seal-ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #0B1F44;
+  border: 1.5px dashed rgba(248, 250, 252, 0.35);
+  color: #38BDF8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.credential-seal-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.credential-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.credential-card--featured .credential-title {
+  margin-top: 0.7rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 2.5vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.028em;
+  line-height: 1.2;
+}
+
+.credential-card--featured .credential-desc {
+  margin-top: 0.75rem;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  max-width: 64ch;
+}
+
+.credential-meta-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--line);
+}
+
+.credential-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.credential-meta-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.credential-meta-value {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.credential-status-text {
+  color: var(--status-green);
+}
+
+.credential-cta {
+  margin-top: 1.65rem;
+}
+
+/* Light Mode overrides for featured certificate */
+[data-theme='light'] .credential-shell {
+  box-shadow:
+    0 18px 42px rgba(11, 31, 68, 0.1),
+    0 0 0 1px rgba(37, 99, 235, 0.08);
+}
+
+[data-theme='light'] .credential-shell:hover {
+  box-shadow:
+    0 26px 56px rgba(37, 99, 235, 0.2),
+    0 0 32px rgba(56, 189, 248, 0.22);
+}
+
+[data-theme='light'] .credential-card--featured {
+  background:
+    radial-gradient(ellipse 60% 70% at 10% 18%, rgba(56, 189, 248, 0.11), transparent 62%),
+    radial-gradient(ellipse 55% 65% at 92% 84%, rgba(37, 99, 235, 0.09), transparent 60%),
+    linear-gradient(145deg, #FFFFFF 0%, #F4F8FF 100%);
+  box-shadow: inset 0 0 0 1px rgba(11, 31, 68, 0.06);
+}
+
+[data-theme='light'] .cert-corner {
+  border-color: rgba(37, 99, 235, 0.36);
+}
+
+[data-theme='light'] .credential-shell:hover .cert-corner {
+  border-color: #2563EB;
+}
+
+[data-theme='light'] .credential-seal-ring {
+  background: #FFFFFF;
+  border-color: rgba(37, 99, 235, 0.42);
+  color: #2563EB;
+}
+
+[data-theme='light'] .cert-sheen {
+  background: linear-gradient(
+    115deg,
+    transparent 28%,
+    rgba(37, 99, 235, 0.08) 48%,
+    rgba(56, 189, 248, 0.12) 50%,
+    transparent 68%
+  );
+}
+
+@media (max-width: 780px) {
+  .credential-layout {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 1.5rem;
+  }
+
+  .credential-seal-col {
+    flex-direction: row;
+    gap: 1rem;
+  }
+
+  .credential-seal {
+    width: 78px;
+    height: 78px;
+  }
+
+  .credential-meta-row {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
