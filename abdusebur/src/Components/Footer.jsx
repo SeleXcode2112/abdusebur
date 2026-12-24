@@ -15,7 +15,7 @@ function formatLocalTime(timeZone) {
   }
 }
 
-export function Footer({ profile }) {
+export function Footer({ profile, theme = 'dark' }) {
   const [time, setTime] = useState(() => formatLocalTime(profile.timezone))
   const year = new Date().getFullYear()
   const city = profile.location.split(',')[0]
@@ -31,7 +31,12 @@ export function Footer({ profile }) {
     <footer className="footer">
       <div className="container footer-inner">
         <div className="footer-left">
-          <BrandLogo markSize={28} showSubtitle subtitle={profile.tagline} />
+          <BrandLogo
+            markSize={28}
+            showSubtitle
+            subtitle={profile.tagline}
+            variant={theme}
+          />
           <span className="footer-copy">
             © {year} {profile.fullName}. {profile.motto}
           </span>

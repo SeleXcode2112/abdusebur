@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BrandLogo } from './BrandLogo'
-import { ArrowUpRight, CloseIcon, MenuIcon } from './Icons'
+import { ArrowUpRight, CloseIcon, MenuIcon, MoonIcon, SunIcon } from './Icons'
 
 const NAV_ITEMS = [
   { id: 'about', label: 'About' },
@@ -11,10 +11,11 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact' },
 ]
 
-export function Navbar({ profile }) {
+export function Navbar({ profile, theme = 'dark', onToggleTheme }) {
   const [scrolled, setScrolled] = useState(false)
   const [activeId, setActiveId] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
+  const isLight = theme === 'light'
 
   useEffect(() => {
     let ticking = false
@@ -88,7 +89,7 @@ export function Navbar({ profile }) {
       <header className={`navbar ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="navbar-inner">
           <a href="#top" className="nav-brand" aria-label={`${profile.fullName} home`}>
-            <BrandLogo markSize={32} />
+            <BrandLogo markSize={32} variant={theme} />
           </a>
 
           <nav aria-label="Primary navigation">
@@ -108,37 +109,64 @@ export function Navbar({ profile }) {
             </ul>
           </nav>
 
-          <a href="#contact" className="nav-cta">
-            Let&apos;s talk
-            <ArrowUpRight size={14} />
-          </a>
+          <div className="nav-actions">
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={onToggleTheme}
+              aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
+              title={isLight ? 'Dark mode' : 'Light mode'}
+            >
+              {isLight ? <MoonIcon size={16} /> : <SunIcon size={16} />}
+            </button>
 
-          <button
-            type="button"
-            className="nav-toggle"
-            aria-label="Open menu"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(true)}
-          >
-            <MenuIcon size={18} />
-          </button>
+            <a href="#contact" className="nav-cta">
+              Let&apos;s talk
+              <ArrowUpRight size={14} />
+            </a>
+
+            <button
+              type="button"
+              className="nav-toggle"
+              aria-label="Open menu"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen(true)}
+            >
+              <MenuIcon size={18} />
+            </button>
+          </div>
         </div>
       </header>
 
       <div className={`mobile-drawer ${menuOpen ? 'is-open' : ''}`} aria-hidden={!menuOpen}>
         <div className="mobile-drawer-top">
           <a href="#top" className="nav-brand" onClick={() => setMenuOpen(false)}>
-            <BrandLogo markSize={34} showSubtitle subtitle={profile.tagline} />
+            <BrandLogo
+              markSize={34}
+              showSubtitle
+              subtitle={profile.tagline}
+              variant={theme}
+            />
           </a>
-          <button
-            type="button"
-            className="nav-toggle"
-            style={{ display: 'inline-flex' }}
-            aria-label="Close menu"
-            onClick={() => setMenuOpen(false)}
-          >
-            <CloseIcon size={18} />
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={onToggleTheme}
+              aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
+            >
+              {isLight ? <MoonIcon size={16} /> : <SunIcon size={16} />}
+            </button>
+            <button
+              type="button"
+              className="nav-toggle"
+              style={{ display: 'inline-flex' }}
+              aria-label="Close menu"
+              onClick={() => setMenuOpen(false)}
+            >
+              <CloseIcon size={18} />
+            </button>
+          </div>
         </div>
 
         <ul className="mobile-drawer-links">

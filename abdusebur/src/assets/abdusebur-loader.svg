@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Abdusebur loading animation</title>
+  <path d="M 86 408 L 218 112 Q 256 28 294 112 L 426 408 L 348 408 L 256 205 L 164 408 Z" fill="#0B1F44"/>
+  <defs>
+    <clipPath id="sweep-reveal" clipPathUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="0" height="512">
+        <animate attributeName="width" values="0;512;512;0" keyTimes="0;0.62;0.82;1" dur="1.45s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+  </defs>
+  <path d="M 54 407 C 166 268 299 174 450 168 C 331 205 213 286 119 407 Z" fill="#2563EB" clip-path="url(#sweep-reveal)"/>
+</svg>

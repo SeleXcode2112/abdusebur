@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { About } from './Components/About'
 import { Contact } from './Components/Contact'
 import { Experience } from './Components/Experience'
@@ -11,8 +11,45 @@ import { Services } from './Components/Services'
 import { Skills } from './Components/Skills'
 import { portfolioData } from './data/portfolioData'
 
+const THEME_STORAGE_KEY = 'abdusebur-theme'
+
+function getInitialTheme() {
+  if (typeof window === 'undefined') return 'dark'
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'light'
+      ? 'light'
+      : 'dark'
+  } catch {
+    return 'dark'
+  }
+}
+
 function App() {
   const [selectedProject, setSelectedProject] = useState(null)
+  const [theme, setTheme] = useState(getInitialTheme)
+
+  useEffect(() => {
+    const root = document.documentElement
+    if (theme === 'light') {
+      root.setAttribute('data-theme', 'light')
+    } else {
+      root.removeAttribute('data-theme')
+    }
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme)
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+
+    const themeMeta = document.querySelector('meta[name="theme-color"]')
+    if (themeMeta) {
+      themeMeta.setAttribute('content', theme === 'light' ? '#F8FAFC' : '#0B1F44')
+    }
+  }, [theme])
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
+  }
 
   return (
     <>
@@ -20,7 +57,11 @@ function App() {
         Skip to content
       </a>
 
-      <Navbar profile={portfolioData.profile} />
+      <Navbar
+        profile={portfolioData.profile}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
 
       <main id="main-content">
         <Hero profile={portfolioData.profile} />
@@ -41,7 +82,7 @@ function App() {
         />
       </main>
 
-      <Footer profile={portfolioData.profile} />
+      <Footer profile={portfolioData.profile} theme={theme} />
 
       <ProjectModal
         project={selectedProject}

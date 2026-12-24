@@ -25,6 +25,16 @@
       rel="stylesheet"
     />
     <title>Abdusebur</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('abdusebur-theme');
+          if (saved === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
