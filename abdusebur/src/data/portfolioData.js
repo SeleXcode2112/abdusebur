@@ -441,109 +441,115 @@ export const portfolioData = {
     },
   ],
 
-  timeline: [
+  /**
+   * Education & Experience — ordered in reverse chronological order.
+   * Update institution names and exact start/end years whenever available.
+   */
+  education: [
+    {
+      id: 'edu-civil',
+      degree: 'BA Degree in Civil Engineering',
+      institution: 'Higher Education Institution', // Replace with university name
+      dates: 'Completed · 2010 EC', // Replace with exact start — end dates
+      location: 'Ethiopia',
+      status: 'Graduated',
+      description:
+        'Focused on structural planning, construction execution, materials engineering, and site project management.',
+    },
+    {
+      id: 'edu-arabic',
+      degree: 'Diploma in Arabic & Sharia',
+      institution: 'Academic Institution', // Replace with institution name
+      dates: 'Dates — Completed', // Replace with exact start — end dates
+      location: 'Ethiopia',
+      status: 'Completed',
+      description:
+        'Specialized academic diploma building analytical, linguistic, and ethical depth across diverse business and community contexts.',
+    },
+    {
+      id: 'edu-cs',
+      degree: 'BA Degree in Computer Science',
+      institution: 'Higher Education Institution', // Replace with university name
+      dates: 'Completed · 2000 EC', // Replace with exact start — end dates
+      location: 'Ethiopia',
+      status: 'Graduated',
+      description:
+        'Foundational degree covering software engineering, programming principles, database systems, and computing architecture.',
+    },
+  ],
+
+  experience: [
     {
       id: 'exp-afni',
-      type: 'experience',
-      period: '10+ Years · Present',
       role: 'Founder & Owner',
       organization: 'Afni Interior & Exterior Construction',
-      location: 'Addis Ababa, Ethiopia',
-      summary:
+      dates: '10+ Years — Present',
+      employmentType: 'Full-Time · Founder',
+      description:
         'Directing full-cycle interior and exterior construction projects, client relations, engineering oversight, and business growth.',
-      highlights: [
-        'Leading residential and commercial finishing, interior remodeling, and exterior structural execution.',
-        'Managing end-to-end engineering quality, client partnerships, and site supervision.',
+      skills: [
+        'Civil Engineering',
+        'Interior & Exterior Execution',
+        'Project Management',
+        'Site Supervision',
+        'Client Relations',
       ],
     },
     {
       id: 'exp-velvia',
-      type: 'experience',
-      period: 'Ongoing',
       role: 'Founder & Owner',
       organization: 'VELVIA COFFEE',
-      location: 'Specialty Coffee Brand',
-      summary:
-        'Managing brand development, green bean selection, quality cupping standards, and commercial operations.',
-      highlights: [
-        'Built a specialty coffee brand from the ground up backed by certified cupping expertise.',
-        'Overseeing sourcing quality, sensory grading standards, and market positioning.',
+      dates: 'Ongoing — Present',
+      employmentType: 'Founder',
+      description:
+        'Managing brand development, green bean selection, quality cupping standards, and commercial operations for a specialty coffee brand.',
+      skills: [
+        'Coffee Cupping',
+        'Quality Grading',
+        'Specialty Sourcing',
+        'Branding',
+        'Operations',
       ],
     },
     {
       id: 'exp-evangadi',
-      type: 'experience',
-      period: '6 Months',
-      role: 'AI-Powered Full-Stack Web App Development (6 Months)',
+      role: 'AI-Powered Full-Stack Web App Development',
       organization: 'Evangadi Tech',
-      location: 'Intensive Bootcamp',
-      summary:
-        'Intensive hands-on engineering training covering frontend development, Node.js/Express REST APIs, relational/NoSQL databases, and AI-powered web workflows.',
-      highlights: [
-        'Completed end-to-end full-stack web application projects.',
-        'Earned verified Evangadi Certificate upon completion.',
-      ],
+      dates: '6 Months',
+      employmentType: 'Intensive Bootcamp',
+      description:
+        'Completed end-to-end full-stack web application projects covering frontend development, Node.js/Express REST APIs, databases, and AI-powered workflows; earned verified Evangadi Certificate.',
+      skills: ['React', 'Node.js', 'Express', 'MySQL', 'REST APIs', 'AI Workflows'],
     },
     {
       id: 'exp-semaphore',
-      type: 'experience',
-      period: '2 Years',
       role: 'Co-Founder & Shareholder',
       organization: 'Semaphore Tech',
-      location: 'Technology Venture',
-      summary:
+      dates: '2 Years',
+      employmentType: 'Co-Founder',
+      description:
         'Contributed to company formation, strategic direction, and early-stage software and IT solution delivery.',
-      highlights: [
-        'Helped establish technical operations and digital product delivery pipelines.',
-        'Supported strategic planning and business development as a founding shareholder.',
+      skills: [
+        'Startup Founding',
+        'Strategic Planning',
+        'Software Delivery',
+        'IT Solutions',
       ],
     },
     {
       id: 'exp-sofumer',
-      type: 'experience',
-      period: '5 Years',
       role: 'Sales Manager',
       organization: 'Sof Umer Marble & Tiles',
-      location: 'Architectural Finishing Materials',
-      summary:
+      dates: '5 Years',
+      employmentType: 'Full-Time',
+      description:
         'Spearheaded B2B and retail sales strategies, managed key contractor accounts, and drove revenue growth in architectural finishing materials.',
-      highlights: [
-        'Built and maintained long-term relationships with contractors and commercial buyers.',
-        'Directed both retail and wholesale pipelines for marble, tile, and finishing products.',
+      skills: [
+        'Sales Management',
+        'B2B Strategy',
+        'Account Management',
+        'Marble & Tiles',
       ],
-    },
-    {
-      id: 'edu-civil',
-      type: 'education',
-      period: '2010 EC',
-      role: 'BA Degree in Civil Engineering',
-      organization: 'Higher Education Credential',
-      location: 'Ethiopia',
-      summary:
-        'Academic training in structural planning, construction execution, materials engineering, and site project management.',
-      highlights: [],
-    },
-    {
-      id: 'edu-cs',
-      type: 'education',
-      period: '2000 EC',
-      role: 'BA Degree in Computer Science',
-      organization: 'Higher Education Credential',
-      location: 'Ethiopia',
-      summary:
-        'Foundational degree covering software engineering, programming principles, database systems, and computing architecture.',
-      highlights: [],
-    },
-    {
-      id: 'edu-arabic',
-      type: 'education',
-      period: 'Diploma',
-      role: 'Diploma in Arabic & Sharia',
-      organization: 'Academic Credential',
-      location: 'Ethiopia',
-      summary:
-        'Specialized academic diploma adding analytical, linguistic, and ethical depth across diverse business and community contexts.',
-      highlights: [],
     },
   ],
 

@@ -75,7 +75,8 @@ function App() {
           onSelectProject={setSelectedProject}
         />
         <Experience
-          timeline={portfolioData.timeline}
+          education={portfolioData.education}
+          experience={portfolioData.experience}
           credentials={portfolioData.credentials}
         />
         <Services services={portfolioData.services} />
