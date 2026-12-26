@@ -72,7 +72,7 @@ body {
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100vh;
 }
 
@@ -3823,6 +3823,23 @@ body,
 
 .tl-column {
   min-width: 0;
+}
+
+/* Sticky Education column stays pinned while Experience finishes scrolling (desktop) */
+@media (min-width: 961px) {
+  .tl-column--edu {
+    position: sticky;
+    top: calc(var(--nav-height) + 1.75rem);
+    align-self: start;
+  }
+
+  .tl-column--edu .tl-track {
+    gap: 0.95rem;
+  }
+
+  .tl-column--edu .tl-card {
+    padding: 1rem 1.2rem 1.05rem;
+  }
 }
 
 /* Distinct Column Identity Header Banner */

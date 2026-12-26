@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { About } from './Components/About'
 import { Contact } from './Components/Contact'
 import { Experience } from './Components/Experience'
@@ -55,6 +55,7 @@ function App() {
   const [pathname, setPathname] = useState(() =>
     typeof window !== 'undefined' ? window.location.pathname : '/',
   )
+  const navLockRef = useRef({ active: false, targetId: '', until: 0 })
 
   const currentSection = getSectionFromPath(pathname)
   const showNotFound = currentSection === undefined
@@ -69,6 +70,13 @@ function App() {
       window.history.pushState({}, '', clean)
     }
     setPathname(clean)
+
+    // Lock scroll-spy URL updates while smooth scrolling so intermediate sections never flicker
+    navLockRef.current = {
+      active: true,
+      targetId: section || '',
+      until: Date.now() + (behavior === 'auto' ? 200 : 1400),
+    }
 
     if (wasNotFound) {
       window.requestAnimationFrame(() => {
@@ -86,6 +94,11 @@ function App() {
       setPathname(nextPath)
       const section = getSectionFromPath(nextPath)
       if (section !== undefined) {
+        navLockRef.current = {
+          active: true,
+          targetId: section || '',
+          until: Date.now() + 1400,
+        }
         window.requestAnimationFrame(() => scrollToSection(section, 'smooth'))
       }
     }
@@ -180,6 +193,7 @@ function App() {
         theme={theme}
         onToggleTheme={toggleTheme}
         syncUrl={!showNotFound}
+        navLockRef={navLockRef}
       />
 
       <main id="main-content">

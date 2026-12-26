@@ -11,7 +11,13 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact' },
 ]
 
-export function Navbar({ profile, theme = 'light', onToggleTheme, syncUrl = true }) {
+export function Navbar({
+  profile,
+  theme = 'light',
+  onToggleTheme,
+  syncUrl = true,
+  navLockRef,
+}) {
   const [scrolled, setScrolled] = useState(false)
   const [activeId, setActiveId] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
@@ -43,9 +49,29 @@ export function Navbar({ profile, theme = 'light', onToggleTheme, syncUrl = true
         }
       }
 
+      const lock = navLockRef?.current
+      if (shouldSyncPath && lock?.active) {
+        const targetId = lock.targetId
+        const targetEl = targetId ? document.getElementById(targetId) : null
+        const atTarget = targetId
+          ? (targetEl && Math.abs(targetEl.getBoundingClientRect().top - 78) < 48) ||
+            (targetId === NAV_ITEMS[NAV_ITEMS.length - 1].id &&
+              scrollY + viewportHeight >= docHeight - 16)
+          : scrollY < 24
+
+        if (atTarget || Date.now() > lock.until) {
+          lock.active = false
+        } else {
+          // Keep underline and URL steady on clicked destination during smooth scroll
+          setActiveId(targetId)
+          ticking = false
+          return
+        }
+      }
+
       setActiveId(current)
 
-      // Keep URL path in sync with the active section during user scrolling
+      // Keep URL path in sync with the active section during manual scrolling
       if (shouldSyncPath && syncUrl && firstSection) {
         const nextPath = current ? `/${current}` : '/'
         const currPath = window.location.pathname.replace(/\/+$/, '') || '/'
@@ -55,6 +81,12 @@ export function Navbar({ profile, theme = 'light', onToggleTheme, syncUrl = true
       }
 
       ticking = false
+    }
+
+    const releaseNavLock = () => {
+      if (navLockRef?.current?.active) {
+        navLockRef.current.active = false
+      }
     }
 
     const onScroll = () => {
@@ -74,12 +106,16 @@ export function Navbar({ profile, theme = 'light', onToggleTheme, syncUrl = true
     })
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onResize, { passive: true })
+    window.addEventListener('wheel', releaseNavLock, { passive: true })
+    window.addEventListener('touchstart', releaseNavLock, { passive: true })
     return () => {
       window.cancelAnimationFrame(initialRaf)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
+      window.removeEventListener('wheel', releaseNavLock)
+      window.removeEventListener('touchstart', releaseNavLock)
     }
-  }, [syncUrl])
+  }, [syncUrl, navLockRef])
 
   useEffect(() => {
     if (!menuOpen) return
