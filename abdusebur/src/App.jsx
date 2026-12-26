@@ -5,6 +5,7 @@ import { Experience } from './Components/Experience'
 import { Footer } from './Components/Footer'
 import { Hero } from './Components/Hero'
 import { Navbar } from './Components/Navbar'
+import { NotFound } from './Components/NotFound'
 import { PageLoader } from './Components/PageLoader'
 import { ProjectModal } from './Components/ProjectModal'
 import { Projects } from './Components/Projects'
@@ -25,9 +26,25 @@ function getInitialTheme() {
   }
 }
 
+function isKnownPath(pathname) {
+  const normalized = pathname.replace(/\/+$/, '') || '/'
+  return normalized === '/' || normalized === '/index.html'
+}
+
 function App() {
   const [selectedProject, setSelectedProject] = useState(null)
   const [theme, setTheme] = useState(getInitialTheme)
+  const [pathname, setPathname] = useState(() =>
+    typeof window !== 'undefined' ? window.location.pathname : '/',
+  )
+
+  const showNotFound = !isKnownPath(pathname)
+
+  useEffect(() => {
+    const onPopState = () => setPathname(window.location.pathname)
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
 
   useEffect(() => {
     const root = document.documentElement
@@ -52,6 +69,12 @@ function App() {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
   }
 
+  const handleGoHome = () => {
+    window.history.pushState({}, '', '/')
+    setPathname('/')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
     <>
       <PageLoader />
@@ -67,33 +90,45 @@ function App() {
       />
 
       <main id="main-content">
-        <Hero profile={portfolioData.profile} />
-        <About profile={portfolioData.profile} />
-        <Skills skillGroups={portfolioData.skillGroups} />
-        <Projects
-          projects={portfolioData.projects}
-          onSelectProject={setSelectedProject}
-        />
-        <Experience
-          education={portfolioData.education}
-          experience={portfolioData.experience}
-          credentials={portfolioData.credentials}
-        />
-        <Services services={portfolioData.services} />
-        <Contact
-          profile={portfolioData.profile}
-          contact={portfolioData.contact}
-        />
+        {showNotFound ? (
+          <NotFound
+            profile={portfolioData.profile}
+            theme={theme}
+            onGoHome={handleGoHome}
+          />
+        ) : (
+          <>
+            <Hero profile={portfolioData.profile} />
+            <About profile={portfolioData.profile} />
+            <Skills skillGroups={portfolioData.skillGroups} />
+            <Projects
+              projects={portfolioData.projects}
+              onSelectProject={setSelectedProject}
+            />
+            <Experience
+              education={portfolioData.education}
+              experience={portfolioData.experience}
+              credentials={portfolioData.credentials}
+            />
+            <Services services={portfolioData.services} />
+            <Contact
+              profile={portfolioData.profile}
+              contact={portfolioData.contact}
+            />
+          </>
+        )}
       </main>
 
       <Footer profile={portfolioData.profile} theme={theme} />
 
-      <ProjectModal
-        project={selectedProject}
-        projects={portfolioData.projects}
-        onClose={() => setSelectedProject(null)}
-        onSelect={setSelectedProject}
-      />
+      {!showNotFound && (
+        <ProjectModal
+          project={selectedProject}
+          projects={portfolioData.projects}
+          onClose={() => setSelectedProject(null)}
+          onSelect={setSelectedProject}
+        />
+      )}
     </>
   )
 }

@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F8FAFC" />
+    <title>404 — Page Not Found | Abdusebur</title>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('abdusebur-theme') === 'dark') {
+            document.documentElement.removeAttribute('data-theme');
+            document
+              .querySelector('meta[name="theme-color"]')
+              .setAttribute('content', '#0B1F44');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <style>
+      :root {
+        --bg: #050D1E;
+        --bg-elevated: #0B1F44;
+        --text: #F8FAFC;
+        --text-secondary: #B8C7E0;
+        --text-muted: #7C92B6;
+        --primary: #2563EB;
+        --primary-hover: #1D4ED8;
+        --accent: #38BDF8;
+        --peak: #F8FAFC;
+        --line: rgba(248, 250, 252, 0.1);
+        --grid: rgba(248, 250, 252, 0.03);
+        --grad: linear-gradient(120deg, #2563EB 0%, #38BDF8 100%);
+        --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+        --font-sans: 'Inter', system-ui, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      }
+
+      [data-theme='light'] {
+        --bg: #F8FAFC;
+        --bg-elevated: #FFFFFF;
+        --text: #0B1F44;
+        --text-secondary: #334A70;
+        --text-muted: #586F94;
+        --accent: #2563EB;
+        --peak: #0B1F44;
+        --line: rgba(11, 31, 68, 0.12);
+        --grid: rgba(11, 31, 68, 0.045);
+        --grad: linear-gradient(120deg, #2563EB 0%, #0EA5E9 100%);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100svh;
+        background:
+          radial-gradient(ellipse 65% 50% at 86% 82%, rgba(37, 99, 235, 0.14), transparent 65%),
+          radial-gradient(ellipse 50% 45% at 10% 14%, rgba(56, 189, 248, 0.16), transparent 62%),
+          var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1.25rem;
+        position: relative;
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(to right, var(--grid) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+        background-size: 84px 84px;
+        mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 35%, transparent 100%);
+        -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 35%, transparent 100%);
+      }
+
+      .topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 76px;
+        padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 2;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        text-decoration: none;
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--text);
+      }
+
+      .brand-a {
+        background: var(--grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .theme-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--bg-elevated);
+        color: var(--text);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      }
+
+      .theme-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-1px);
+      }
+
+      .card {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        max-width: 600px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 0.85rem;
+      }
+
+      .eyebrow::before {
+        content: '';
+        width: 22px;
+        height: 2px;
+        border-radius: 999px;
+        background: var(--grad);
+      }
+
+      .code {
+        font-family: var(--font-display);
+        font-size: clamp(5.5rem, 18vw, 10.5rem);
+        font-weight: 800;
+        line-height: 0.9;
+        letter-spacing: -0.06em;
+        background: var(--grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        user-select: none;
+      }
+
+      h1 {
+        font-family: var(--font-display);
+        font-size: clamp(1.65rem, 3.8vw, 2.35rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        margin-top: 1rem;
+      }
+
+      p {
+        margin-top: 0.85rem;
+        font-size: 1rem;
+        line-height: 1.7;
+        color: var(--text-secondary);
+        max-width: 44ch;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.85rem;
+        margin-top: 2rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.88rem 1.55rem;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: #FFFFFF;
+        border: 1px solid var(--primary);
+        box-shadow: 0 10px 24px rgba(37, 99, 235, 0.26);
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-hover);
+      }
+
+      .btn-secondary {
+        background: var(--bg-elevated);
+        color: var(--text);
+        border: 1px solid var(--line);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .motto {
+        margin-top: 2.75rem;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .sun-icon { display: none; }
+      .moon-icon { display: block; }
+      html:not([data-theme='light']) .sun-icon { display: block; }
+      html:not([data-theme='light']) .moon-icon { display: none; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="/" class="brand" aria-label="Abdusebur home">
+        <svg width="32" height="32" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGrad" x1="8" y1="88" x2="94" y2="38" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2563EB" />
+              <stop offset="65%" stop-color="#2563EB" />
+              <stop offset="100%" stop-color="#38BDF8" />
+            </linearGradient>
+          </defs>
+          <path d="M18 83 L46 20 Q50 12 55 20 L83 83 L65 83 L50 47 L35 83 Z" fill="var(--peak)" />
+          <path d="M8 88 Q43 43 94 38 Q64 48 45 65 L28 88 Z" fill="url(#logoGrad)" />
+        </svg>
+        <span><span class="brand-a">A</span>bdusebur</span>
+      </a>
+
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+        <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+        </svg>
+        <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.66 5.66-1.41 1.41m12.73-12.73-1.41 1.41" />
+        </svg>
+      </button>
+    </header>
+
+    <main class="card">
+      <span class="eyebrow">Error 404</span>
+      <div class="code" aria-hidden="true">404</div>
+      <h1>Page not found.</h1>
+      <p>
+        The page you are looking for may have been moved, renamed, or does not
+        exist. Head back home to explore Abdusebur&apos;s portfolio.
+      </p>
+
+      <div class="actions">
+        <a href="/" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5" />
+            <path d="m11 6-6 6 6 6" />
+          </svg>
+          Back to Home
+        </a>
+        <a href="/#contact" class="btn btn-secondary">
+          Contact
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7" />
+            <path d="M8 7h9v9" />
+          </svg>
+        </a>
+      </div>
+
+      <p class="motto">Build. Innovate. Inspire.</p>
+    </main>
+
+    <script>
+      document.getElementById('themeToggle').addEventListener('click', function () {
+        var root = document.documentElement;
+        var isLight = root.getAttribute('data-theme') === 'light';
+        var next = isLight ? 'dark' : 'light';
+        if (next === 'light') {
+          root.setAttribute('data-theme', 'light');
+        } else {
+          root.removeAttribute('data-theme');
+        }
+        try {
+          localStorage.setItem('abdusebur-theme', next);
+        } catch (e) {}
+        document
+          .querySelector('meta[name="theme-color"]')
+          .setAttribute('content', next === 'light' ? '#F8FAFC' : '#0B1F44');
+      });
+    </script>
+  </body>
+</html>

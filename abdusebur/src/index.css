@@ -4488,6 +4488,94 @@ body,
   }
 }
 
+/* ==========================================================================
+   BRANDED 404 PAGE — In-App Fallback View
+   ========================================================================== */
+.not-found {
+  position: relative;
+  min-height: calc(100svh - 90px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: calc(var(--nav-height) + 2rem);
+  padding-bottom: 4rem;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 68% 55% at 88% 82%, rgba(37, 99, 235, 0.24), transparent 65%),
+    radial-gradient(ellipse 52% 45% at 8% 12%, rgba(56, 189, 248, 0.14), transparent 62%),
+    var(--bg);
+}
+
+[data-theme='light'] .not-found {
+  background:
+    radial-gradient(ellipse 68% 55% at 88% 82%, rgba(37, 99, 235, 0.12), transparent 65%),
+    radial-gradient(ellipse 52% 45% at 8% 12%, rgba(56, 189, 248, 0.16), transparent 62%),
+    linear-gradient(155deg, #FFFFFF 0%, #F8FAFC 56%, #EDF3FC 100%);
+}
+
+.not-found-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.not-found-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.not-found-code {
+  font-family: var(--font-display);
+  font-size: clamp(5.5rem, 16vw, 10rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+
+.not-found-title {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.8vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.not-found-copy {
+  margin-top: 0.9rem;
+  max-width: 46ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 2rem;
+}
+
+.not-found-motto {
+  margin-top: 2.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
