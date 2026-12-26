@@ -4593,6 +4593,95 @@ body,
   color: var(--text-muted);
 }
 
+/* Certificate Thumbnail & Lightbox Modal */
+.credential-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+}
+
+.credential-actions .credential-cta {
+  margin-top: 0;
+}
+
+.credential-thumb-btn {
+  position: relative;
+  width: 96px;
+  height: 72px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background-color: var(--bg-elevated);
+  flex-shrink: 0;
+  transition: transform 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+}
+
+.credential-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.credential-thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 13, 30, 0.62);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-out);
+}
+
+.credential-thumb-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.credential-thumb-btn:hover img {
+  transform: scale(1.06);
+}
+
+.credential-thumb-btn:hover .credential-thumb-overlay {
+  opacity: 1;
+}
+
+.cred-modal-panel {
+  max-width: 720px;
+}
+
+.cred-modal-media {
+  background-color: #050D1E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.cred-modal-media img {
+  width: 100%;
+  max-height: 72svh;
+  object-fit: contain;
+}
+
+.cred-modal-body {
+  padding: 1.35rem 1.6rem 1.65rem;
+}
+
+[data-theme='light'] .cred-modal-media {
+  background-color: #F1F5FC;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

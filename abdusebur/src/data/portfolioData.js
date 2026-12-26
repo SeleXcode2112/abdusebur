@@ -1,3 +1,4 @@
+import certificateCoffeeImg from '../assets/certificate-coffee.jpg'
 import profileImg from '../assets/profile.png'
 import projectChatgptImg from '../assets/project-chatgpt.png'
 import projectForumImg from '../assets/project-forum.png'
@@ -91,13 +92,13 @@ export const portfolioData = {
         },
       ],
     },
-    email: 'hello@abdusebur.dev',
+    email: 'abdusebur1@gmail.com',
+    phone: '+251911464229',
     resumeUrl: '#contact', // Replace with '/resume.pdf' or Google Drive URL
     socials: [
-      { label: 'GitHub', handle: '@abdusebur', url: 'https://github.com/' },
-      { label: 'LinkedIn', handle: '/in/abdusebur', url: 'https://linkedin.com/' },
-      { label: 'X / Twitter', handle: '@abdusebur', url: 'https://x.com/' },
-      { label: 'Telegram', handle: '@abdusebur', url: 'https://t.me/' },
+      { label: 'GitHub', handle: '@AbdiAAlie-126', url: 'https://github.com/AbdiAAlie-126' },
+      { label: 'Telegram', handle: '@mahtiz', url: 'https://t.me/mahtiz' },
+      { label: 'Phone', handle: '+251 911 464 229', url: 'tel:+251911464229' },
     ],
   },
 
@@ -566,11 +567,12 @@ export const portfolioData = {
     {
       id: 'cred-coffee',
       title: 'Certificate in Coffee Cupping & Quality Evaluation',
-      issuer: 'Specialty Coffee Credential',
+      issuer: 'Spirallabs',
       program: 'Sensory & Grading',
       description:
         'Specialized certification in professional coffee cupping, sensory analysis, green bean selection, and quality grading standards.',
-      verifyUrl: null, // Optional: add certificate URL or '/coffee-certificate.pdf'
+      image: certificateCoffeeImg,
+      verifyUrl: null, // Optional: add external verification link if available
     },
   ],
 
@@ -632,10 +634,11 @@ export const portfolioData = {
     description:
       'Open to full-stack web development projects, construction consulting, specialty coffee partnerships, and strategic collaborations. I typically respond within 24 hours.',
     /**
-     * Optional Formspree or custom POST endpoint.
-     * Leave as `null` to run in demo confirmation mode with a direct email fallback.
-     * Example: formEndpoint: 'https://formspree.io/f/yourFormId'
+     * Live zero-backend email delivery via FormSubmit AJAX directly to abdusebur1@gmail.com.
+     * On the very first submission from your deployed domain, FormSubmit emails a one-time
+     * activation link to abdusebur1@gmail.com. Once confirmed, all messages arrive directly.
+     * You can also replace this URL anytime with Formspree or your own API endpoint.
      */
-    formEndpoint: null,
+    formEndpoint: 'https://formsubmit.co/ajax/abdusebur1@gmail.com',
   },
 }

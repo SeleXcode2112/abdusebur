@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   AwardIcon,
   BriefcaseIcon,
+  CloseIcon,
   GraduationCapIcon,
   MapPinIcon,
 } from './Icons'
@@ -26,6 +27,20 @@ export function Experience({ education = [], experience = [], credentials = [] }
   const [ref, visible] = useReveal()
   const gridRef = useRef(null)
   const [progress, setProgress] = useState(0)
+  const [activeCred, setActiveCred] = useState(null)
+
+  useEffect(() => {
+    if (!activeCred) return
+    document.body.classList.add('modal-open')
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveCred(null)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.classList.remove('modal-open')
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [activeCred])
 
   // Scroll-reactive timeline spine fill
   useEffect(() => {
@@ -308,7 +323,36 @@ export function Experience({ education = [], experience = [], credentials = [] }
                             </div>
                           </div>
 
-                          {cred.verifyUrl && (
+                          {cred.image && (
+                            <div className="credential-actions">
+                              <button
+                                type="button"
+                                className="credential-thumb-btn"
+                                onClick={() => setActiveCred(cred)}
+                                aria-label={`View ${cred.title}`}
+                              >
+                                <img
+                                  src={cred.image}
+                                  alt={`${cred.title} — ${cred.issuer}`}
+                                  loading="lazy"
+                                />
+                                <span className="credential-thumb-overlay">
+                                  View photo
+                                  <ArrowUpRight size={13} />
+                                </span>
+                              </button>
+                              <button
+                                type="button"
+                                className="btn btn-secondary credential-cta"
+                                onClick={() => setActiveCred(cred)}
+                              >
+                                View Certificate
+                                <ArrowUpRight size={15} />
+                              </button>
+                            </div>
+                          )}
+
+                          {!cred.image && cred.verifyUrl && (
                             <a
                               href={cred.verifyUrl}
                               target="_blank"
@@ -329,6 +373,52 @@ export function Experience({ education = [], experience = [], credentials = [] }
           )}
         </div>
       </div>
+      {/* Certificate Photo Lightbox Modal */}
+      {activeCred && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cred-modal-title"
+          onClick={() => setActiveCred(null)}
+        >
+          <div
+            className="modal-panel cred-modal-panel"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="modal-header">
+              <span className="modal-eyebrow">
+                Verified Credential · {activeCred.issuer}
+              </span>
+              <button
+                type="button"
+                className="modal-close"
+                onClick={() => setActiveCred(null)}
+                aria-label="Close certificate preview"
+              >
+                <CloseIcon size={17} />
+              </button>
+            </div>
+
+            <div className="cred-modal-media">
+              <img
+                src={activeCred.image}
+                alt={`${activeCred.title} — ${activeCred.issuer}`}
+              />
+            </div>
+
+            <div className="cred-modal-body">
+              <div className="credential-head">
+                <h3 id="cred-modal-title" className="credential-title">
+                  {activeCred.title}
+                </h3>
+                <span className="credential-badge">Verified</span>
+              </div>
+              <p className="credential-desc">{activeCred.description}</p>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

@@ -10,10 +10,12 @@ export function Contact({ profile, contact }) {
     email: '',
     projectType: '',
     message: '',
+    company: '', // Honeypot field for spam bots
   })
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // idle | submitting | sent | error
   const [statusMessage, setStatusMessage] = useState('')
+  const [lastPayload, setLastPayload] = useState(null)
 
   const handleCopyEmail = async () => {
     try {
@@ -49,46 +51,91 @@ export function Contact({ profile, contact }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+
+    // Silently ignore automated bot submissions filling the honeypot field
+    if (form.company.trim()) {
+      setStatus('sent')
+      setStatusMessage('Thank you! Your message has been received.')
+      return
+    }
+
     const validationErrors = validate()
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors)
       return
     }
 
+    const cleanName = form.name.trim()
+    const cleanEmail = form.email.trim()
+    const cleanType = form.projectType.trim() || 'General Inquiry'
+    const cleanMessage = form.message.trim()
+
     setStatus('submitting')
     setStatusMessage('')
+    setLastPayload({
+      name: cleanName,
+      email: cleanEmail,
+      projectType: cleanType,
+      message: cleanMessage,
+    })
 
     try {
-      if (contact.formEndpoint) {
-        const res = await fetch(contact.formEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(form),
-        })
-        if (!res.ok) throw new Error('Network response was not ok')
-        setStatus('sent')
-        setStatusMessage(
-          `Thanks, ${form.name.trim()}. Your message has been sent and I will reply to ${form.email.trim()} shortly.`,
-        )
-      } else {
-        await new Promise((resolve) => window.setTimeout(resolve, 450))
-        setStatus('sent')
-        setStatusMessage(
-          `Thanks, ${form.name.trim()}. This form is currently in preview mode—connect a Formspree or backend endpoint in portfolioData.js, or email directly below.`,
-        )
+      if (!contact.formEndpoint) {
+        throw new Error('Contact endpoint is not configured.')
       }
-      setForm({ name: '', email: '', projectType: '', message: '' })
-    } catch {
-      setStatus('error')
+
+      const res = await fetch(contact.formEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: cleanName,
+          email: cleanEmail,
+          projectType: cleanType,
+          message: cleanMessage,
+          _replyto: cleanEmail,
+          _subject: `Portfolio Inquiry — ${cleanType} (${cleanName})`,
+          _template: 'table',
+        }),
+      })
+
+      const data = await res.json().catch(() => null)
+      const isFormSubmitFailure =
+        data && (data.success === false || data.success === 'false')
+
+      if (!res.ok || isFormSubmitFailure) {
+        throw new Error(data?.message || 'Unable to send message right now.')
+      }
+
+      setStatus('sent')
       setStatusMessage(
-        `Something went wrong sending your message. Please email ${profile.email} directly.`,
+        `Thanks, ${cleanName}! Your message has been sent to ${profile.email}. I will reply to ${cleanEmail} shortly.`,
+      )
+      setForm({ name: '', email: '', projectType: '', message: '', company: '' })
+    } catch (err) {
+      setStatus('error')
+      const detail = err?.message ? ` (${err.message})` : ''
+      setStatusMessage(
+        `Could not send automatically right now${detail}. You can email ${profile.email} directly using the button below.`,
       )
     }
   }
 
-  const mailtoHref = `mailto:${profile.email}?subject=${encodeURIComponent(
-    form.projectType ? `Project inquiry — ${form.projectType}` : 'Portfolio inquiry',
-  )}`
+  const mailtoSubject = lastPayload?.projectType
+    ? `Project inquiry — ${lastPayload.projectType}`
+    : form.projectType
+      ? `Project inquiry — ${form.projectType}`
+      : 'Portfolio inquiry'
+
+  const mailtoBody = lastPayload
+    ? `Hi ${profile.brandMark},\n\n${lastPayload.message}\n\n— ${lastPayload.name} (${lastPayload.email})`
+    : ''
+
+  const mailtoHref = `mailto:${profile.email}?subject=${encodeURIComponent(mailtoSubject)}${
+    mailtoBody ? `&body=${encodeURIComponent(mailtoBody)}` : ''
+  }`
 
   return (
     <section id="contact" className="section">
@@ -121,45 +168,66 @@ export function Contact({ profile, contact }) {
             </div>
 
             <div className="socials-list">
-              {profile.socials.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="social-row"
-                >
-                  <div className="social-row-left">
-                    <span className="social-label">{social.label}</span>
-                    <span className="social-handle">{social.handle}</span>
-                  </div>
-                  <ArrowUpRight size={17} />
-                </a>
-              ))}
+              {profile.socials.map((social) => {
+                const isExternal = social.url.startsWith('http')
+                return (
+                  <a
+                    key={social.label}
+                    href={social.url}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noreferrer' : undefined}
+                    className="social-row"
+                  >
+                    <div className="social-row-left">
+                      <span className="social-label">{social.label}</span>
+                      <span className="social-handle">{social.handle}</span>
+                    </div>
+                    <ArrowUpRight size={17} />
+                  </a>
+                )
+              })}
             </div>
           </div>
 
           <div className="contact-form-card">
             {status === 'sent' ? (
               <div className="form-status" role="status">
-                <h3>Inquiry received</h3>
+                <h3>Message sent</h3>
                 <p>{statusMessage}</p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '0.5rem' }}>
-                  <a href={mailtoHref} className="btn btn-primary">
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => setStatus('idle')}
+                  >
+                    Send Another Message
+                  </button>
+                  <a href={mailtoHref} className="btn btn-secondary">
                     Open Email App
                     <ArrowUpRight size={15} />
                   </a>
-                  <button
-                    type="button"
-                    className="btn btn-secondary"
-                    onClick={() => setStatus('idle')}
-                  >
-                    Send Another
-                  </button>
                 </div>
               </div>
             ) : (
               <form className="form-grid" onSubmit={handleSubmit} noValidate>
+                {/* Hidden honeypot input to reduce bot spam */}
+                <input
+                  type="text"
+                  name="company"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={form.company}
+                  onChange={handleChange}
+                  aria-hidden="true"
+                  style={{
+                    position: 'absolute',
+                    left: '-9999px',
+                    width: '1px',
+                    height: '1px',
+                    opacity: 0,
+                  }}
+                />
+
                 <div className="form-row-2">
                   <div className="field">
                     <label htmlFor="contact-name">Name</label>
@@ -196,7 +264,7 @@ export function Contact({ profile, contact }) {
                     id="contact-type"
                     name="projectType"
                     type="text"
-                    placeholder="Web app, redesign, backend API, role..."
+                    placeholder="Web app, construction, coffee, strategy..."
                     value={form.projectType}
                     onChange={handleChange}
                   />
@@ -216,9 +284,17 @@ export function Contact({ profile, contact }) {
                 </div>
 
                 {status === 'error' && (
-                  <span className="field-error" role="alert">
-                    {statusMessage}
-                  </span>
+                  <div role="alert" style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+                    <span className="field-error">{statusMessage}</span>
+                    <a
+                      href={mailtoHref}
+                      className="btn btn-secondary"
+                      style={{ alignSelf: 'flex-start', padding: '0.6rem 1.15rem', fontSize: '0.84rem' }}
+                    >
+                      Send via Email App
+                      <ArrowUpRight size={14} />
+                    </a>
+                  </div>
                 )}
 
                 <div className="form-submit-row">
