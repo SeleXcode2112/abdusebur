@@ -157,7 +157,7 @@ export const portfolioData = {
       duration: 'Featured Build',
       coverKey: 'chatgpt',
       coverImage: projectChatgptImg,
-      liveUrl: 'https://example.com',
+      liveUrl: 'https://abduchats.abdusebur.com',
       repoUrl: 'https://github.com/',
       summary:
         'An AI-powered conversational web application built to deliver prompt-based assistance through a clean chat interface and backend API integration.',
@@ -192,7 +192,7 @@ export const portfolioData = {
       duration: 'Featured Build',
       coverKey: 'netflix',
       coverImage: projectNetflixImg,
-      liveUrl: 'https://example.com',
+      liveUrl: 'https://netflix.abdusebur.com',
       repoUrl: 'https://github.com/',
       summary:
         'An entertainment-platform build showcasing dynamic media discovery, responsive poster rows, and modern streaming-style interfaces.',
