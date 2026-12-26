@@ -52,11 +52,11 @@ export function Hero({ profile }) {
           <p className="hero-subcopy">{hero.subcopy}</p>
 
           <div className="hero-actions">
-            <a href="#projects" className="btn btn-primary">
+            <a href="/projects" className="btn btn-primary">
               {hero.primaryCta}
               <ArrowDown size={15} />
             </a>
-            <a href="#contact" className="btn btn-secondary">
+            <a href="/contact" className="btn btn-secondary">
               {hero.secondaryCta}
               <ArrowUpRight size={15} />
             </a>
@@ -78,7 +78,7 @@ export function Hero({ profile }) {
             <span className="hero-meta-label">Brand</span>
             <span className="hero-meta-value">{tagline}</span>
           </div>
-          <a href="#about" className="hero-scroll-link">
+          <a href="/about" className="hero-scroll-link">
             Scroll to explore
             <ArrowDown size={14} />
           </a>

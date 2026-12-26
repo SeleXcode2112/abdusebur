@@ -60,7 +60,7 @@ export function NotFound({ profile, theme = 'light', onGoHome }) {
             <ArrowLeft size={16} />
             Back to Home
           </a>
-          <a href="/#contact" className="btn btn-secondary">
+          <a href="/contact" className="btn btn-secondary">
             Contact
             <ArrowUpRight size={15} />
           </a>

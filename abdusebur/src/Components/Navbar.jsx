@@ -11,7 +11,7 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact' },
 ]
 
-export function Navbar({ profile, theme = 'light', onToggleTheme }) {
+export function Navbar({ profile, theme = 'light', onToggleTheme, syncUrl = true }) {
   const [scrolled, setScrolled] = useState(false)
   const [activeId, setActiveId] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
@@ -20,37 +20,40 @@ export function Navbar({ profile, theme = 'light', onToggleTheme }) {
   useEffect(() => {
     let ticking = false
 
-    const updateActiveSection = () => {
+    const updateActiveSection = (shouldSyncPath = true) => {
       const scrollY = window.scrollY
       const viewportHeight = window.innerHeight
       const docHeight = document.documentElement.scrollHeight
       const triggerY = scrollY + Math.max(120, viewportHeight * 0.32)
 
-      // Clear active underline while viewing the independent Hero section
-      const firstSection = document.getElementById(NAV_ITEMS[0].id)
-      if (firstSection && triggerY < firstSection.offsetTop) {
-        setActiveId('')
-        ticking = false
-        return
-      }
-
-      // Always activate Contact when scrolled to the bottom of the page
-      if (scrollY + viewportHeight >= docHeight - 6) {
-        setActiveId(NAV_ITEMS[NAV_ITEMS.length - 1].id)
-        ticking = false
-        return
-      }
-
       let current = ''
-      for (const item of NAV_ITEMS) {
-        const el = document.getElementById(item.id)
-        if (!el) continue
-        if (el.offsetTop <= triggerY) {
-          current = item.id
+
+      const firstSection = document.getElementById(NAV_ITEMS[0].id)
+      if (firstSection && triggerY >= firstSection.offsetTop) {
+        if (scrollY + viewportHeight >= docHeight - 6) {
+          current = NAV_ITEMS[NAV_ITEMS.length - 1].id
+        } else {
+          for (const item of NAV_ITEMS) {
+            const el = document.getElementById(item.id)
+            if (!el) continue
+            if (el.offsetTop <= triggerY) {
+              current = item.id
+            }
+          }
         }
       }
 
       setActiveId(current)
+
+      // Keep URL path in sync with the active section during user scrolling
+      if (shouldSyncPath && syncUrl && firstSection) {
+        const nextPath = current ? `/${current}` : '/'
+        const currPath = window.location.pathname.replace(/\/+$/, '') || '/'
+        if (currPath !== nextPath) {
+          window.history.replaceState(null, '', nextPath)
+        }
+      }
+
       ticking = false
     }
 
@@ -58,18 +61,25 @@ export function Navbar({ profile, theme = 'light', onToggleTheme }) {
       setScrolled(window.scrollY > 36)
       if (!ticking) {
         ticking = true
-        window.requestAnimationFrame(updateActiveSection)
+        window.requestAnimationFrame(() => updateActiveSection(true))
       }
     }
 
-    onScroll()
+    const onResize = () => updateActiveSection(false)
+
+    // Initial check updates active underline without clobbering a direct route like /projects
+    const initialRaf = window.requestAnimationFrame(() => {
+      setScrolled(window.scrollY > 36)
+      updateActiveSection(false)
+    })
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', updateActiveSection, { passive: true })
+    window.addEventListener('resize', onResize, { passive: true })
     return () => {
+      window.cancelAnimationFrame(initialRaf)
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', updateActiveSection)
+      window.removeEventListener('resize', onResize)
     }
-  }, [])
+  }, [syncUrl])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -88,7 +98,12 @@ export function Navbar({ profile, theme = 'light', onToggleTheme }) {
     <>
       <header className={`navbar ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="navbar-inner">
-          <a href="#home" className="nav-brand" aria-label={`${profile.fullName} home`}>
+          <a
+            href="/"
+            className="nav-brand"
+            aria-label={`${profile.fullName} home`}
+            onClick={() => setActiveId('')}
+          >
             <BrandLogo markSize={32} variant={theme} />
           </a>
 
@@ -97,7 +112,7 @@ export function Navbar({ profile, theme = 'light', onToggleTheme }) {
               {NAV_ITEMS.map((item) => (
                 <li key={item.id}>
                   <a
-                    href={`#${item.id}`}
+                    href={`/${item.id}`}
                     className={`nav-link ${activeId === item.id ? 'is-active' : ''}`}
                     aria-current={activeId === item.id ? 'location' : undefined}
                     onClick={() => setActiveId(item.id)}
@@ -120,7 +135,7 @@ export function Navbar({ profile, theme = 'light', onToggleTheme }) {
               {isLight ? <MoonIcon size={16} /> : <SunIcon size={16} />}
             </button>
 
-            <a href="#contact" className="nav-cta">
+            <a href="/contact" className="nav-cta">
               Let&apos;s talk
               <ArrowUpRight size={14} />
             </a>
@@ -140,7 +155,7 @@ export function Navbar({ profile, theme = 'light', onToggleTheme }) {
 
       <div className={`mobile-drawer ${menuOpen ? 'is-open' : ''}`} aria-hidden={!menuOpen}>
         <div className="mobile-drawer-top">
-          <a href="#home" className="nav-brand" onClick={() => setMenuOpen(false)}>
+          <a href="/" className="nav-brand" onClick={() => setMenuOpen(false)}>
             <BrandLogo
               markSize={34}
               showSubtitle
@@ -173,9 +188,12 @@ export function Navbar({ profile, theme = 'light', onToggleTheme }) {
           {NAV_ITEMS.map((item, idx) => (
             <li key={item.id}>
               <a
-                href={`#${item.id}`}
+                href={`/${item.id}`}
                 className="mobile-drawer-link"
-                onClick={() => setMenuOpen(false)}
+                onClick={() => {
+                  setActiveId(item.id)
+                  setMenuOpen(false)
+                }}
               >
                 <span>0{idx + 1}</span>
                 {item.label}

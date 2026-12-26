@@ -67,7 +67,7 @@ export function Services({ services }) {
                             ))}
                           </div>
                         )}
-                        <a href="#contact" className="service-inquire-link">
+                        <a href="/contact" className="service-inquire-link">
                           Discuss this service
                           <ArrowUpRight size={14} />
                         </a>

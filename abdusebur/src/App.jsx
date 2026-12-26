@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { About } from './Components/About'
 import { Contact } from './Components/Contact'
 import { Experience } from './Components/Experience'
@@ -14,6 +14,7 @@ import { Skills } from './Components/Skills'
 import { portfolioData } from './data/portfolioData'
 
 const THEME_STORAGE_KEY = 'abdusebur-theme'
+const SECTION_IDS = ['about', 'skills', 'projects', 'experience', 'services', 'contact']
 
 function getInitialTheme() {
   if (typeof window === 'undefined') return 'light'
@@ -26,9 +27,26 @@ function getInitialTheme() {
   }
 }
 
-function isKnownPath(pathname) {
-  const normalized = pathname.replace(/\/+$/, '') || '/'
-  return normalized === '/' || normalized === '/index.html'
+function normalizePath(pathname) {
+  return pathname.replace(/\/+$/, '') || '/'
+}
+
+function getSectionFromPath(pathname) {
+  const clean = normalizePath(pathname)
+  if (clean === '/' || clean === '/index.html' || clean === '/home') return null
+  const slug = clean.slice(1)
+  return SECTION_IDS.includes(slug) ? slug : undefined
+}
+
+function scrollToSection(sectionId, behavior = 'smooth') {
+  if (!sectionId) {
+    window.scrollTo({ top: 0, behavior })
+    return
+  }
+  const el = document.getElementById(sectionId)
+  if (el) {
+    el.scrollIntoView({ behavior, block: 'start' })
+  }
 }
 
 function App() {
@@ -38,13 +56,93 @@ function App() {
     typeof window !== 'undefined' ? window.location.pathname : '/',
   )
 
-  const showNotFound = !isKnownPath(pathname)
+  const currentSection = getSectionFromPath(pathname)
+  const showNotFound = currentSection === undefined
 
+  const navigateTo = useCallback((targetPath, behavior = 'smooth') => {
+    const clean = normalizePath(targetPath)
+    const section = getSectionFromPath(clean)
+    if (section === undefined) return
+
+    const wasNotFound = getSectionFromPath(window.location.pathname) === undefined
+    if (normalizePath(window.location.pathname) !== clean) {
+      window.history.pushState({}, '', clean)
+    }
+    setPathname(clean)
+
+    if (wasNotFound) {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => scrollToSection(section, behavior))
+      })
+    } else {
+      scrollToSection(section, behavior)
+    }
+  }, [])
+
+  // Handle browser back/forward buttons
   useEffect(() => {
-    const onPopState = () => setPathname(window.location.pathname)
+    const onPopState = () => {
+      const nextPath = window.location.pathname
+      setPathname(nextPath)
+      const section = getSectionFromPath(nextPath)
+      if (section !== undefined) {
+        window.requestAnimationFrame(() => scrollToSection(section, 'smooth'))
+      }
+    }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
+
+  // Scroll smoothly when visiting a clean URL like /projects directly
+  useEffect(() => {
+    const initialSection = getSectionFromPath(window.location.pathname)
+    if (initialSection) {
+      const id = window.setTimeout(() => {
+        scrollToSection(initialSection, 'auto')
+      }, 60)
+      return () => window.clearTimeout(id)
+    }
+    return undefined
+  }, [])
+
+  // Intercept clean internal section links site-wide (no full-page reload)
+  useEffect(() => {
+    const onClick = (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return
+      }
+      const anchor = e.target.closest('a[href]')
+      if (!anchor || anchor.hasAttribute('download')) return
+      if (anchor.target && anchor.target !== '_self') return
+
+      const rawHref = anchor.getAttribute('href')
+      if (!rawHref) return
+
+      // Handle both clean paths (/projects) and legacy hash links (#projects)
+      if (rawHref.startsWith('#')) {
+        const slug = rawHref.slice(1)
+        if (slug === 'home' || slug === 'top') {
+          e.preventDefault()
+          navigateTo('/')
+        } else if (SECTION_IDS.includes(slug)) {
+          e.preventDefault()
+          navigateTo(`/${slug}`)
+        }
+        return
+      }
+
+      if (rawHref.startsWith('/')) {
+        const clean = normalizePath(rawHref.replace(/^\/#/, '/'))
+        if (getSectionFromPath(clean) !== undefined) {
+          e.preventDefault()
+          navigateTo(clean)
+        }
+      }
+    }
+
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [navigateTo])
 
   useEffect(() => {
     const root = document.documentElement
@@ -69,12 +167,6 @@ function App() {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
   }
 
-  const handleGoHome = () => {
-    window.history.pushState({}, '', '/')
-    setPathname('/')
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
   return (
     <>
       <PageLoader />
@@ -87,6 +179,7 @@ function App() {
         profile={portfolioData.profile}
         theme={theme}
         onToggleTheme={toggleTheme}
+        syncUrl={!showNotFound}
       />
 
       <main id="main-content">
@@ -94,7 +187,7 @@ function App() {
           <NotFound
             profile={portfolioData.profile}
             theme={theme}
-            onGoHome={handleGoHome}
+            onGoHome={() => navigateTo('/')}
           />
         ) : (
           <>

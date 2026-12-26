@@ -121,7 +121,7 @@ export const portfolioData = {
       duration: 'Featured Build',
       coverKey: 'forum',
       coverImage: projectForumImg,
-      liveUrl: 'https://example.com',
+      liveUrl: 'https://forum.abdusebur.com/',
       repoUrl: 'https://github.com/',
       summary:
         'A full-stack developer Q&A community platform enabling authenticated users to ask technical questions, post answers, and browse discussions — enhanced with AI-assisted workflows.',
