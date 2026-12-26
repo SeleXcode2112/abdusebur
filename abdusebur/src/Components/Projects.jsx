@@ -4,12 +4,14 @@ import { ArrowUpRight, GridIcon, ListIcon } from './Icons'
 import { ProjectArtwork } from './ProjectArtwork'
 
 function ProjectCard({ project, onSelectProject }) {
+  const hasLive = Boolean(project.liveUrl && project.liveUrl !== 'https://example.com')
+
   return (
     <button
       type="button"
       className="project-card"
       onClick={() => onSelectProject(project)}
-      aria-label={`Inspect details for ${project.title}`}
+      aria-label={`Inspect full details for ${project.title}`}
     >
       <div className="project-media">
         <div className="project-media-inner">
@@ -18,6 +20,14 @@ function ProjectCard({ project, onSelectProject }) {
         <span className="project-media-badge">
           {project.groupLabel || project.category} · {project.year}
         </span>
+
+        {/* Hover overlay cue revealing full description & links */}
+        <div className="project-hover-veil" aria-hidden="true">
+          <span className="project-hover-pill">
+            {hasLive ? 'More details & live link' : 'More details'}
+            <ArrowUpRight size={14} />
+          </span>
+        </div>
       </div>
 
       <div className="project-info">
@@ -38,6 +48,13 @@ function ProjectCard({ project, onSelectProject }) {
           {project.stack.length > 4 && (
             <span className="tag">+{project.stack.length - 4}</span>
           )}
+        </div>
+
+        <div className="project-more-row" aria-hidden="true">
+          <span className="project-more-label">
+            {hasLive ? 'View full story & live demo' : 'View full story'}
+          </span>
+          <span className="project-more-arrow">→</span>
         </div>
       </div>
     </button>
