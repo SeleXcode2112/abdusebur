@@ -15,13 +15,9 @@ import projectNetflixImg from '../assets/project-netflix.png'
  *      Accent Blue:  #38BDF8
  *      Light:        #F8FAFC
  *
- *  Edit this single file to update Abdusebur's entire portfolio:
- *  - Bio, location, availability, links, email, resume
- *  - Optional real portrait image (import from ../assets/portrait.jpg)
- *  - Projects (detail modal, case study, metrics, stack, links, cover art)
- *  - Services & Technical Stack
- *  - Experience & Education timeline
- *  - Contact form endpoint (Formspree / custom API) or mailto fallback
+ *  Content integrated and standardized from:
+ *  - Existing live projects & Evangadi Tech credentials
+ *  - Abdusebur's multidisciplinary profile (Tech · Construction · Coffee)
  * ============================================================================
  */
 
@@ -41,8 +37,8 @@ export const portfolioData = {
   profile: {
     brandMark: 'Abdusebur',
     monogram: 'A',
-    fullName: 'Abdusebur',
-    role: 'Developer · Innovator',
+    fullName: 'Abdusebur Abdusemed Ali',
+    role: 'Entrepreneur · Full-Stack Developer · Civil Engineer',
     tagline: 'Portfolio · Developer · Innovator',
     motto: 'Build. Innovate. Inspire.',
     location: 'Addis Ababa, Ethiopia',
@@ -58,39 +54,40 @@ export const portfolioData = {
       headlineAccent: 'Innovate.',
       headlineTrail: 'Inspire.',
       subcopy:
-        'Crafting fast web applications, scalable backend systems, and refined digital experiences that turn bold ideas into lasting software.',
+        'Multidisciplinary entrepreneur bridging full-stack software engineering, interior & exterior construction, and specialty coffee — turning bold ideas into lasting ventures.',
       primaryCta: 'View Projects',
       secondaryCta: 'Start a Conversation',
     },
     about: {
       sectionLabel: 'About',
-      headingLead: 'Engineering with precision and',
-      headingAccent: 'purposeful innovation.',
+      headline:
+        'Multidisciplinary Entrepreneur | Full-Stack Web Developer | Civil Engineer & Coffee Specialist',
+      headingLead: 'Bridging software, construction &',
+      headingAccent: 'specialty coffee.',
       /**
-       * To add Abdusebur's real profile photo:
-       * 1. Save the image to `abdusebur/src/assets/profile.jpg` (or .png / .webp)
-       * 2. Uncomment the import below (or add it at the top of this file):
-       *    import profileImg from '../assets/profile.jpg'
-       * 3. Set `portraitImage: profileImg`
+       * Profile photo: abdusebur/src/assets/profile.jpg
        */
       portraitImage: profileImg,
-      portraitCaption: 'Abdusebur — Developer · Innovator',
+      portraitCaption: 'Abdusebur Abdusemed Ali — Developer · Innovator',
       paragraphs: [
-        'I am a software and web developer focused on the intersection of clean systems architecture and thoughtful user experience. Guided by the motto Build. Innovate. Inspire., I help teams turn ambitious ideas into reliable, high-performing products shipped to real users.',
-        'Whether building a component library in React, designing a scalable backend API, or tuning database performance under load, I prioritize clarity, maintainability, and measurable outcomes.',
+        'I am Abdusebur Abdusemed Ali, a versatile entrepreneur and technologist bridging the gap between software engineering, physical construction, and specialty coffee. With dual bachelor’s degrees in Computer Science and Civil Engineering, alongside specialized credentials in Web Development, Coffee Cupping, and Arabic & Sharia, I bring a unique, analytical, and business-driven perspective to every venture.',
+        'Over the past decade, I have founded and scaled businesses across construction, tech, and specialty coffee — combining strategic leadership with hands-on technical execution.',
       ],
       principles: [
         {
-          title: 'Build cleanly',
-          detail: 'Readable architecture and explicit data flows that teams enjoy inheriting.',
+          title: 'Software Engineering',
+          detail:
+            'Full-stack web applications, REST APIs, and database-driven systems built for real users.',
         },
         {
-          title: 'Innovate purposefully',
-          detail: 'Modern tooling and smart automation focused strictly on solving real problems.',
+          title: 'Civil Engineering & Construction',
+          detail:
+            'Over a decade directing end-to-end interior, exterior, and architectural finishing projects.',
         },
         {
-          title: 'Inspire through craft',
-          detail: 'Responsive speed, sharp visual hierarchy, and reliable end-to-end execution.',
+          title: 'Specialty Coffee & Ventures',
+          detail:
+            'Certified cupping expertise, quality evaluation, and hands-on brand building across industries.',
         },
       ],
     },
@@ -105,8 +102,9 @@ export const portfolioData = {
   },
 
   /**
-   * Projects shown in the Projects section.
-   * Replace liveUrl / repoUrl with the deployed URLs and GitHub repositories.
+   * Projects & Ventures shown in the Projects section.
+   * Grouped cleanly under "Tech & Software" and "Ventures & Businesses".
+   * Replace liveUrl / repoUrl with real deployed URLs and repositories.
    */
   projects: [
     {
@@ -115,12 +113,13 @@ export const portfolioData = {
       title: 'AI powered EvangadiForum',
       subtitle:
         'A full-stack developer Q&A community platform enabling authenticated users to ask technical questions, post answers, and browse discussions.',
-      category: 'Full-Stack',
+      category: 'Tech & Software',
+      groupLabel: 'Full-Stack Web App',
       year: '2026',
       client: 'Community Platform',
       role: 'Full-Stack Developer',
       duration: 'Featured Build',
-      coverKey: 'fintech',
+      coverKey: 'forum',
       coverImage: projectForumImg,
       liveUrl: 'https://example.com',
       repoUrl: 'https://github.com/',
@@ -149,12 +148,13 @@ export const portfolioData = {
       title: 'ChatGPT AI Web App',
       subtitle:
         'An AI-powered conversational web application built to deliver prompt-based assistance through a clean chat interface and backend API integration.',
-      category: 'Full-Stack',
+      category: 'Tech & Software',
+      groupLabel: 'Full-Stack Web App',
       year: '2026',
       client: 'Personal / Client Build',
       role: 'Full-Stack Developer',
       duration: 'Featured Build',
-      coverKey: 'systems',
+      coverKey: 'chatgpt',
       coverImage: projectChatgptImg,
       liveUrl: 'https://example.com',
       repoUrl: 'https://github.com/',
@@ -183,12 +183,13 @@ export const portfolioData = {
       title: 'Netflix Streaming Build',
       subtitle:
         'An entertainment-platform build showcasing dynamic media discovery, responsive poster rows, and modern streaming-style interfaces.',
-      category: 'Frontend',
+      category: 'Tech & Software',
+      groupLabel: 'Frontend Web App',
       year: '2025',
       client: 'Frontend Showcase',
       role: 'Frontend Developer',
       duration: 'Featured Build',
-      coverKey: 'commerce',
+      coverKey: 'netflix',
       coverImage: projectNetflixImg,
       liveUrl: 'https://example.com',
       repoUrl: 'https://github.com/',
@@ -211,36 +212,145 @@ export const portfolioData = {
       stack: ['React', 'JavaScript', 'CSS', 'REST API', 'JSON'],
       featured: true,
     },
-  ],
-
-  services: [
     {
-      number: '01',
-      title: 'Full-Stack Web Applications',
+      id: 'apple-responsive-clone',
+      index: '04',
+      title: 'Apple Responsive Clone',
+      subtitle:
+        'A pixel-conscious responsive web build reproducing modern product storytelling, grid sections, and crisp multi-device layout structure.',
+      category: 'Tech & Software',
+      groupLabel: 'Frontend Web App',
+      year: '2025',
+      client: 'Frontend Showcase',
+      role: 'Frontend Developer',
+      duration: 'Featured Build',
+      coverKey: 'apple',
+      coverImage: null,
+      liveUrl: 'https://example.com',
+      repoUrl: 'https://github.com/',
       summary:
-        'End-to-end product engineering from data modeling and API design through polished, responsive user interfaces ready for production traffic.',
-      deliverables: ['MVPs & SaaS platforms', 'Admin & ops dashboards', 'Auth, RBAC & payments'],
+        'A responsive frontend showcase recreating minimalist product landing architecture, typography rhythm, and seamless layout transitions from mobile to desktop.',
+      challenge:
+        'Maintaining crisp visual balance, editorial spacing, and image framing across mobile, tablet, and widescreen breakpoints without layout shifts.',
+      solution:
+        'Engineered modular React components styled with Bootstrap, CSS3, and clean JavaScript interactions built around flexible grids and semantic HTML5.',
+      highlights: [
+        'Faithful multi-breakpoint product grid adapting smoothly across phones, tablets, and desktops',
+        'Clean reusable React component structure with semantic HTML5 markup',
+        'Balanced typography hierarchy and responsive navigation bar',
+      ],
+      metrics: [
+        { value: 'Responsive', label: 'All viewports' },
+        { value: 'React', label: 'Component UI' },
+        { value: 'HTML5/CSS3', label: 'Semantic base' },
+      ],
+      stack: ['React', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap'],
+      featured: false,
     },
     {
-      number: '02',
-      title: 'Frontend Architecture & UI Systems',
+      id: 'velvia-coffee',
+      index: '05',
+      title: 'VELVIA COFFEE',
+      subtitle:
+        'Specialty coffee brand founded from the ground up, applying certified cupping and quality control expertise to sourcing, roasting, and positioning.',
+      category: 'Ventures',
+      groupLabel: 'Specialty Coffee Brand',
+      year: 'Ongoing',
+      client: 'Founder & Owner',
+      role: 'Founder & Coffee Specialist',
+      duration: 'Ongoing Venture',
+      coverKey: 'coffee',
+      coverImage: null,
+      liveUrl: null,
+      repoUrl: null,
       summary:
-        'Fast, accessible, and deeply crafted interfaces built with React and modern CSS—plus reusable component libraries that keep product teams aligned.',
-      deliverables: ['Design-system tokens', 'Interactive web apps', 'Motion & responsive polish'],
+        'Founded and built a specialty coffee brand from the ground up, applying certified coffee cupping and quality control expertise to sourcing, roasting, and market positioning.',
+      challenge:
+        'Building a differentiated specialty coffee brand requires consistent green bean quality, disciplined sensory grading, and strong commercial execution.',
+      solution:
+        'Combined certified cupping and quality evaluation standards with direct sourcing relationships, cohesive brand development, and sustainable supply-chain planning.',
+      highlights: [
+        'End-to-end brand creation, packaging direction, and commercial market positioning',
+        'Green bean selection guided by certified sensory analysis and cupping standards',
+        'Direct oversight of sourcing, roasting quality, and business operations',
+      ],
+      metrics: [
+        { value: 'Founder', label: 'Leadership role' },
+        { value: 'Certified', label: 'Cupping standards' },
+        { value: 'End-to-End', label: 'Sourcing & brand' },
+      ],
+      stack: ['Coffee Cupping', 'Quality Grading', 'Specialty Sourcing', 'Branding', 'Operations'],
+      featured: true,
     },
     {
-      number: '03',
-      title: 'APIs, Databases & Cloud Delivery',
+      id: 'afni-construction',
+      index: '06',
+      title: 'Afni Interior & Exterior Construction',
+      subtitle:
+        'End-to-end residential and commercial finishing, interior remodeling, and exterior structural projects led for over 10 years.',
+      category: 'Ventures',
+      groupLabel: 'Construction & Design',
+      year: '10+ Years',
+      client: 'Founder & Owner',
+      role: 'Civil Engineer & Owner',
+      duration: '10+ Years · Present',
+      coverKey: 'construction',
+      coverImage: null,
+      liveUrl: null,
+      repoUrl: null,
       summary:
-        'Reliable backend services, relational schema design, third-party integrations, and automated deployment pipelines built to scale predictably.',
-      deliverables: ['REST & GraphQL APIs', 'PostgreSQL optimization', 'CI/CD & containerization'],
+        'Led end-to-end residential and commercial finishing, interior remodeling, and exterior structural projects for over 10 years through Afni Interior & Exterior Construction.',
+      challenge:
+        'Delivering architectural finishing and structural work on schedule requires tight coordination between design intent, material sourcing, site supervision, and client budgets.',
+      solution:
+        'Directed full-cycle project delivery grounded in civil engineering discipline — pairing quality finishing materials (including marble and tiles) with disciplined site management.',
+      highlights: [
+        'Over a decade directing residential and commercial interior/exterior construction',
+        'Hands-on engineering oversight, quality control, and contractor coordination',
+        'Long-term client relations and steady commercial business growth',
+      ],
+      metrics: [
+        { value: '10+ Yrs', label: 'Track record' },
+        { value: 'Full-Cycle', label: 'Project delivery' },
+        { value: 'Founder', label: 'Leadership role' },
+      ],
+      stack: ['Civil Engineering', 'Interior & Exterior', 'Site Supervision', 'Project Management', 'Marble & Tiles'],
+      featured: true,
     },
     {
-      number: '04',
-      title: 'Performance Audits & Modernization',
+      id: 'semaphore-tech',
+      index: '07',
+      title: 'Semaphore Tech',
+      subtitle:
+        'Technology venture co-founded to establish strong technical operations, strategic direction, and digital product delivery.',
+      category: 'Ventures',
+      groupLabel: 'Technology Venture',
+      year: '2 Years',
+      client: 'Co-Founder & Shareholder',
+      role: 'Co-Founder & Shareholder',
+      duration: '2 Years',
+      coverKey: 'venture',
+      coverImage: null,
+      liveUrl: null,
+      repoUrl: null,
       summary:
-        'Untangling slow legacy frontends and fragile codebases into lean, testable, maintainable software with measurable Core Web Vitals gains.',
-      deliverables: ['Bundle & render tuning', 'TypeScript migrations', 'Codebase refactoring'],
+        'Co-founded and helped establish technical operations and digital product delivery as a founding shareholder at Semaphore Tech.',
+      challenge:
+        'Launching a software and IT venture from zero requires aligning technical execution, team processes, and long-term business strategy early.',
+      solution:
+        'Contributed to company formation, strategic planning, and hands-on early-stage software and IT solution delivery.',
+      highlights: [
+        'Founding shareholder involved in company formation and governance',
+        'Shaped strategic direction and early-stage digital product roadmap',
+        'Supported software and IT solution delivery for initial clients',
+      ],
+      metrics: [
+        { value: 'Co-Founder', label: 'Ownership' },
+        { value: '2 Yrs', label: 'Tenure' },
+        { value: 'Tech & IT', label: 'Focus area' },
+      ],
+      stack: ['Startup Founding', 'Strategic Planning', 'Software Delivery', 'IT Solutions', 'Operations'],
+      featured: true,
     },
   ],
 
@@ -249,8 +359,8 @@ export const portfolioData = {
       category: 'Frontend Development',
       description: 'Building responsive, interactive, and accessible user interfaces.',
       items: [
-        'HTML',
-        'CSS',
+        'HTML5',
+        'CSS3',
         'Bootstrap',
         'JavaScript',
         'React',
@@ -261,22 +371,21 @@ export const portfolioData = {
       ],
     },
     {
-      category: 'Backend Development',
-      description: 'Developing application logic, APIs, and server-side functionality.',
+      category: 'Backend & Database Engineering',
+      description:
+        'Developing server-side application logic, REST APIs, and structured relational/NoSQL data layers.',
       items: [
         'Node.js',
         'Express',
         'NestJS',
-        'REST API',
-        'API',
+        'REST APIs',
+        'API Integration',
         'PHP',
         'Java',
+        'PostgreSQL',
+        'MongoDB',
+        'MySQL',
       ],
-    },
-    {
-      category: 'Database Management',
-      description: 'Structuring, managing, and querying application data.',
-      items: ['PostgreSQL', 'MongoDB', 'MySQL'],
     },
     {
       category: 'DevOps & Cloud Engineering',
@@ -295,9 +404,72 @@ export const portfolioData = {
         'Monitoring',
       ],
     },
+    {
+      category: 'Engineering & Construction',
+      description:
+        'Full-cycle civil engineering, interior/exterior design execution, and finishing materials management.',
+      items: [
+        'Civil Engineering',
+        'Interior & Exterior Design Execution',
+        'Project Management',
+        'Site Supervision',
+        'Construction Materials (Marble & Tiles)',
+      ],
+    },
+    {
+      category: 'Business & Leadership',
+      description:
+        'Founding and scaling cross-industry ventures with disciplined operations and commercial strategy.',
+      items: [
+        'Entrepreneurship',
+        'Startup Founding',
+        'Sales Management',
+        'Operations & Supply Chain',
+        'Strategic Planning',
+      ],
+    },
+    {
+      category: 'Coffee & Agro-Industry',
+      description:
+        'Certified sensory evaluation, specialty green bean sourcing, and brand positioning.',
+      items: [
+        'Coffee Cupping',
+        'Quality Grading & Sensory Analysis',
+        'Specialty Coffee Sourcing',
+        'Coffee Branding',
+      ],
+    },
   ],
 
   timeline: [
+    {
+      id: 'exp-afni',
+      type: 'experience',
+      period: '10+ Years · Present',
+      role: 'Founder & Owner',
+      organization: 'Afni Interior & Exterior Construction',
+      location: 'Addis Ababa, Ethiopia',
+      summary:
+        'Directing full-cycle interior and exterior construction projects, client relations, engineering oversight, and business growth.',
+      highlights: [
+        'Leading residential and commercial finishing, interior remodeling, and exterior structural execution.',
+        'Managing end-to-end engineering quality, client partnerships, and site supervision.',
+      ],
+    },
+    {
+      id: 'exp-velvia',
+      type: 'experience',
+      period: 'Ongoing',
+      role: 'Founder & Owner',
+      organization: 'VELVIA COFFEE',
+      location: 'Specialty Coffee Brand',
+      summary:
+        'Managing brand development, green bean selection, quality cupping standards, and commercial operations.',
+      highlights: [
+        'Built a specialty coffee brand from the ground up backed by certified cupping expertise.',
+        'Overseeing sourcing quality, sensory grading standards, and market positioning.',
+      ],
+    },
     {
       id: 'exp-evangadi',
       type: 'experience',
@@ -308,64 +480,70 @@ export const portfolioData = {
       summary:
         'Intensive hands-on engineering training covering frontend development, Node.js/Express REST APIs, relational/NoSQL databases, and AI-powered web workflows.',
       highlights: [
-        'Completed end-to-end full-stack web application projects',
-        'Earned verified Evangadi Certificate upon completion',
+        'Completed end-to-end full-stack web application projects.',
+        'Earned verified Evangadi Certificate upon completion.',
       ],
     },
     {
-      id: 'exp-1',
+      id: 'exp-semaphore',
       type: 'experience',
-      period: '2024 — Present',
-      role: 'Independent Developer & Innovator',
-      organization: 'Abdusebur Studio / Client Practice',
-      location: 'Remote · Addis Ababa',
+      period: '2 Years',
+      role: 'Co-Founder & Shareholder',
+      organization: 'Semaphore Tech',
+      location: 'Technology Venture',
       summary:
-        'Partnering directly with startups, agencies, and businesses to architect and ship custom web platforms, internal tooling, and high-converting digital experiences.',
+        'Contributed to company formation, strategic direction, and early-stage software and IT solution delivery.',
       highlights: [
-        'Delivered 12+ client launches across fintech, logistics, and e-commerce with zero missed critical deadlines.',
-        'Owned full product lifecycle including technical scoping, UI execution, API integration, and production support.',
+        'Helped establish technical operations and digital product delivery pipelines.',
+        'Supported strategic planning and business development as a founding shareholder.',
       ],
     },
     {
-      id: 'exp-2',
+      id: 'exp-sofumer',
       type: 'experience',
-      period: '2022 — 2024',
-      role: 'Full-Stack Software Engineer',
-      organization: 'BrightPath Digital Systems',
-      location: 'Addis Ababa',
+      period: '5 Years',
+      role: 'Sales Manager',
+      organization: 'Sof Umer Marble & Tiles',
+      location: 'Architectural Finishing Materials',
       summary:
-        'Led frontend architecture and core backend API features for a multi-tenant B2B workflow platform serving regional enterprise customers.',
+        'Spearheaded B2B and retail sales strategies, managed key contractor accounts, and drove revenue growth in architectural finishing materials.',
       highlights: [
-        'Reduced initial page load time by 52% through code splitting, query tuning, and asset optimization.',
-        'Established a shared React component library adopted across four internal web products.',
+        'Built and maintained long-term relationships with contractors and commercial buyers.',
+        'Directed both retail and wholesale pipelines for marble, tile, and finishing products.',
       ],
     },
     {
-      id: 'exp-3',
-      type: 'experience',
-      period: '2021 — 2022',
-      role: 'Junior Web Developer',
-      organization: 'Horizon Tech Studio',
-      location: 'Addis Ababa',
-      summary:
-        'Built responsive web interfaces, CMS integrations, and RESTful backend endpoints for SME clients across East Africa.',
-      highlights: [
-        'Shipped responsive production sites with clean semantic markup and cross-browser QA.',
-        'Collaborated daily with UI designers to translate Figma specs into pixel-accurate components.',
-      ],
-    },
-    {
-      id: 'edu-1',
+      id: 'edu-civil',
       type: 'education',
-      period: '2018 — 2022',
-      role: 'B.Sc. in Computer Science / Software Engineering',
-      organization: 'University (Replace with institution)',
+      period: '2010 EC',
+      role: 'BA Degree in Civil Engineering',
+      organization: 'Higher Education Credential',
       location: 'Ethiopia',
       summary:
-        'Focused on algorithms, database systems, software architecture, computer networks, and distributed web engineering.',
-      highlights: [
-        'Senior capstone project focused on real-time collaborative web tooling with Node.js and React.',
-      ],
+        'Academic training in structural planning, construction execution, materials engineering, and site project management.',
+      highlights: [],
+    },
+    {
+      id: 'edu-cs',
+      type: 'education',
+      period: '2000 EC',
+      role: 'BA Degree in Computer Science',
+      organization: 'Higher Education Credential',
+      location: 'Ethiopia',
+      summary:
+        'Foundational degree covering software engineering, programming principles, database systems, and computing architecture.',
+      highlights: [],
+    },
+    {
+      id: 'edu-arabic',
+      type: 'education',
+      period: 'Diploma',
+      role: 'Diploma in Arabic & Sharia',
+      organization: 'Academic Credential',
+      location: 'Ethiopia',
+      summary:
+        'Specialized academic diploma adding analytical, linguistic, and ethical depth across diverse business and community contexts.',
+      highlights: [],
     },
   ],
 
@@ -374,9 +552,70 @@ export const portfolioData = {
       id: 'cred-evangadi',
       title: 'Evangadi Certificate — AI Powered Full-Stack Web App Development',
       issuer: 'Evangadi Tech',
+      program: '6 Months · Intensive',
       description:
         'Verified completion credential for the 6-month AI-powered Full-Stack Web App Development program.',
       verifyUrl: null, // Optional: add certificate URL or '/certificate.pdf'
+    },
+    {
+      id: 'cred-coffee',
+      title: 'Certificate in Coffee Cupping & Quality Evaluation',
+      issuer: 'Specialty Coffee Credential',
+      program: 'Sensory & Grading',
+      description:
+        'Specialized certification in professional coffee cupping, sensory analysis, green bean selection, and quality grading standards.',
+      verifyUrl: null, // Optional: add certificate URL or '/coffee-certificate.pdf'
+    },
+  ],
+
+  services: [
+    {
+      number: '01',
+      title: 'Full-Stack Web Development',
+      summary:
+        'Designing, building, and deploying fast, responsive websites, custom dashboards, and full-stack web applications.',
+      deliverables: [
+        'Responsive websites',
+        'Custom dashboards',
+        'REST APIs & databases',
+        'Cloud deployment',
+      ],
+    },
+    {
+      number: '02',
+      title: 'Interior & Exterior Construction Consulting',
+      summary:
+        'End-to-end architectural finishing, structural planning, and contracting services through Afni Construction.',
+      deliverables: [
+        'Interior remodeling',
+        'Exterior structural work',
+        'Architectural finishing',
+        'Site supervision',
+      ],
+    },
+    {
+      number: '03',
+      title: 'Specialty Coffee Sourcing & Quality Consulting',
+      summary:
+        'Sensory evaluation, cupping analysis, and brand/supply chain guidance via Velvia Coffee.',
+      deliverables: [
+        'Coffee cupping & grading',
+        'Green bean sourcing',
+        'Quality control',
+        'Brand & supply chain',
+      ],
+    },
+    {
+      number: '04',
+      title: 'Business & Technical Strategy',
+      summary:
+        'Helping startups and SMEs bridge traditional business operations with modern digital infrastructure.',
+      deliverables: [
+        'Digital transformation',
+        'Venture & startup planning',
+        'Operations optimization',
+        'Technical roadmapping',
+      ],
     },
   ],
 
@@ -385,7 +624,7 @@ export const portfolioData = {
     headingLead: 'Ready to build something',
     headingAccent: 'that inspires?',
     description:
-      'Currently booking select freelance builds, technical collaborations, and full-time engineering opportunities. I typically respond within 24 hours.',
+      'Open to full-stack web development projects, construction consulting, specialty coffee partnerships, and strategic collaborations. I typically respond within 24 hours.',
     /**
      * Optional Formspree or custom POST endpoint.
      * Leave as `null` to run in demo confirmation mode with a direct email fallback.

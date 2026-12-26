@@ -69,7 +69,7 @@ export function Experience({ timeline, credentials = [] }) {
                 </span>
               </div>
 
-              <div className="credentials-list">
+              <div className="credentials-grid">
                 {credentials.map((cred) => (
                   <article key={cred.id} className="credential-shell">
                     <div className="credential-card credential-card--featured">
@@ -111,7 +111,7 @@ export function Experience({ timeline, credentials = [] }) {
                             <div className="credential-meta-item">
                               <span className="credential-meta-label">Program</span>
                               <span className="credential-meta-value">
-                                {cred.program || '6 Months · Intensive'}
+                                {cred.program || 'Verified Credential'}
                               </span>
                             </div>
                             <div className="credential-meta-item">

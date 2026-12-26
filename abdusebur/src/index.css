@@ -981,18 +981,17 @@ button {
 }
 
 .project-card:hover .project-media {
-  border-color: var(--accent-line);
-  box-shadow: 0 20px 50px rgba(37, 99, 235, 0.16);
+  border-bottom-color: var(--accent-line);
 }
 
 .project-media {
   position: relative;
-  aspect-ratio: 16 / 10;
-  border-radius: 12px;
+  width: 100%;
+  aspect-ratio: 2.13 / 1;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   background-color: var(--bg-elevated);
-  transition: border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+  transition: border-color 0.3s var(--ease-out);
 }
 
 .project-media-inner {
@@ -1005,29 +1004,31 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
 }
 
 .project-media-badge {
   position: absolute;
-  top: 0.9rem;
-  left: 0.9rem;
-  padding: 0.32rem 0.75rem;
+  top: 0.7rem;
+  left: 0.7rem;
+  padding: 0.28rem 0.68rem;
   border-radius: 999px;
   background-color: rgba(5, 13, 30, 0.78);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(56, 189, 248, 0.25);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--light);
 }
 
 .project-info {
-  padding-top: 1.15rem;
+  padding: 1.15rem 1.25rem 1.35rem;
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
+  flex: 1;
 }
 
 .project-meta-row {
@@ -1294,7 +1295,7 @@ button {
 }
 
 .modal-cover {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2.13 / 1;
   width: 100%;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
@@ -1305,6 +1306,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
 }
 
 .modal-body {
@@ -2409,12 +2411,14 @@ button {
   box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
 }
 
-/* Projects — crisp card lift, accent underline, title highlight */
+/* Projects — flush edge-to-edge image, crisp card lift, accent underline */
 .project-card {
   position: relative;
-  padding: 0.75rem 0.75rem 1.05rem;
+  padding: 0;
+  overflow: hidden;
   border-radius: 14px;
-  border: 1px solid transparent;
+  border: 1px solid var(--line);
+  background-color: rgba(8, 22, 50, 0.45);
   transition:
     transform 0.3s var(--ease-out),
     border-color 0.3s var(--ease-out),
@@ -2425,11 +2429,10 @@ button {
 .project-card::after {
   content: '';
   position: absolute;
-  left: 0.75rem;
-  right: 0.75rem;
+  left: 0;
+  right: 0;
   bottom: 0;
   height: 2px;
-  border-radius: 999px;
   background: var(--brand-gradient);
   opacity: 0;
   transform: scaleX(0.35);
@@ -2900,14 +2903,20 @@ body,
   color: #2563EB;
 }
 
+[data-theme='light'] .project-card {
+  background-color: #FFFFFF;
+  border-color: rgba(11, 31, 68, 0.11);
+  box-shadow: 0 6px 20px rgba(11, 31, 68, 0.04);
+}
+
 [data-theme='light'] .project-card:hover {
   background-color: #FFFFFF;
-  border-color: rgba(37, 99, 235, 0.28);
-  box-shadow: 0 18px 42px rgba(11, 31, 68, 0.09);
+  border-color: rgba(37, 99, 235, 0.32);
+  box-shadow: 0 18px 42px rgba(11, 31, 68, 0.1);
 }
 
 [data-theme='light'] .project-media {
-  border-color: rgba(11, 31, 68, 0.12);
+  border-bottom-color: rgba(11, 31, 68, 0.1);
 }
 
 [data-theme='light'] .project-media-badge {
@@ -3477,6 +3486,212 @@ body,
   .credential-meta-row {
     grid-template-columns: 1fr;
     gap: 0.9rem;
+  }
+}
+
+/* ==========================================================================
+   MULTIDISCIPLINARY INTEGRATION STYLES
+   About role headline, grouped projects, tailored artwork & 2-up credentials
+   ========================================================================== */
+.about-role-headline {
+  margin-top: 1.05rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  line-height: 1.65;
+  color: var(--accent);
+}
+
+.projects-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 3.25rem;
+}
+
+.projects-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.8rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.projects-group-label {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.projects-group-count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.projects-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.projects-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Tailored Editorial Artwork Cards (for non-screenshot projects & ventures) */
+.art-editorial-card {
+  position: relative;
+  z-index: 1;
+  width: 84%;
+  height: 76%;
+  padding: 0.95rem 1.1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  background: rgba(5, 13, 30, 0.62);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
+}
+
+.art-editorial-top,
+.art-editorial-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.art-editorial-pill {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #F8FAFC;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.32);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  white-space: nowrap;
+}
+
+.art-editorial-mid {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.art-editorial-monogram {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  background: linear-gradient(120deg, #F8FAFC 0%, #38BDF8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  flex-shrink: 0;
+}
+
+.art-editorial-title {
+  font-family: var(--font-display);
+  font-size: clamp(0.86rem, 1.2vw, 1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #F8FAFC;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.art-editorial-tagline {
+  font-size: 0.72rem;
+  color: rgba(184, 199, 224, 0.88);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 2-up Verified Credentials grid on wide screens */
+.credentials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.credentials-grid .credential-shell {
+  display: flex;
+}
+
+.credentials-grid .credential-card--featured {
+  flex: 1;
+  padding: clamp(1.65rem, 3vw, 2.35rem);
+}
+
+.credentials-grid .credential-layout {
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 1.35rem;
+}
+
+.credentials-grid .credential-seal-col {
+  flex-direction: row;
+  gap: 0.9rem;
+}
+
+.credentials-grid .credential-seal {
+  width: 72px;
+  height: 72px;
+  padding: 4px;
+}
+
+.credentials-grid .credential-seal-ring svg {
+  width: 26px;
+  height: 26px;
+}
+
+.credentials-grid .credential-card--featured .credential-title {
+  font-size: clamp(1.18rem, 1.9vw, 1.45rem);
+}
+
+.credentials-grid .credential-meta-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+@media (max-width: 1024px) {
+  .projects-grid--3,
+  .credentials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .projects-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .projects-grid--2,
+  .projects-grid--3,
+  .credentials-grid .credential-meta-row {
+    grid-template-columns: 1fr;
+  }
+
+  .art-editorial-card {
+    width: 90%;
+    height: 82%;
+    padding: 0.75rem 0.9rem;
+  }
+
+  .art-editorial-pill {
+    display: none;
   }
 }
 

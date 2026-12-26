@@ -44,6 +44,10 @@ export function About({ profile }) {
               <span className="brand-accent-text">{about.headingAccent}</span>
             </h2>
 
+            {about.headline && (
+              <p className="about-role-headline">{about.headline}</p>
+            )}
+
             <div className="about-body">
               {about.paragraphs.map((text, idx) => (
                 <p key={idx}>{text}</p>

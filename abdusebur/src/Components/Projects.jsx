@@ -3,6 +3,47 @@ import { useReveal } from '../hooks/useReveal'
 import { ArrowUpRight, GridIcon, ListIcon } from './Icons'
 import { ProjectArtwork } from './ProjectArtwork'
 
+function ProjectCard({ project, onSelectProject }) {
+  return (
+    <button
+      type="button"
+      className="project-card"
+      onClick={() => onSelectProject(project)}
+      aria-label={`Inspect details for ${project.title}`}
+    >
+      <div className="project-media">
+        <div className="project-media-inner">
+          <ProjectArtwork project={project} />
+        </div>
+        <span className="project-media-badge">
+          {project.groupLabel || project.category} · {project.year}
+        </span>
+      </div>
+
+      <div className="project-info">
+        <div className="project-meta-row">
+          <h3 className="project-title">
+            <span className="project-title-index">{project.index}</span>
+            {project.title}
+          </h3>
+          <ArrowUpRight size={19} className="project-arrow" />
+        </div>
+        <p className="project-subtitle">{project.subtitle}</p>
+        <div className="project-tags">
+          {project.stack.slice(0, 4).map((tech) => (
+            <span className="tag" key={tech}>
+              {tech}
+            </span>
+          ))}
+          {project.stack.length > 4 && (
+            <span className="tag">+{project.stack.length - 4}</span>
+          )}
+        </div>
+      </div>
+    </button>
+  )
+}
+
 export function Projects({ projects, onSelectProject }) {
   const [activeCategory, setActiveCategory] = useState('All')
   const [viewMode, setViewMode] = useState('grid')
@@ -15,6 +56,9 @@ export function Projects({ projects, onSelectProject }) {
       ? projects
       : projects.filter((p) => p.category === activeCategory)
 
+  const techProjects = projects.filter((p) => p.category === 'Tech & Software')
+  const ventureProjects = projects.filter((p) => p.category === 'Ventures')
+
   return (
     <section id="projects" className="section">
       <div className="container">
@@ -23,7 +67,7 @@ export function Projects({ projects, onSelectProject }) {
             <div>
               <span className="eyebrow">Projects</span>
               <h2 className="section-heading">
-                Products built with <span className="brand-accent-text">precision.</span>
+                Products &amp; <span className="brand-accent-text">ventures.</span>
               </h2>
             </div>
 
@@ -67,47 +111,59 @@ export function Projects({ projects, onSelectProject }) {
           </div>
 
           {viewMode === 'grid' ? (
-            <div className="projects-grid">
-              {filtered.map((project) => (
-                <button
-                  key={project.id}
-                  type="button"
-                  className="project-card"
-                  onClick={() => onSelectProject(project)}
-                  aria-label={`Inspect case study for ${project.title}`}
-                >
-                  <div className="project-media">
-                    <div className="project-media-inner">
-                      <ProjectArtwork project={project} />
-                    </div>
-                    <span className="project-media-badge">
-                      {project.category} · {project.year}
+            activeCategory === 'All' && ventureProjects.length > 0 ? (
+              <div className="projects-groups">
+                <div className="projects-group">
+                  <div className="projects-group-head">
+                    <span className="projects-group-label">Tech &amp; Software</span>
+                    <span className="projects-group-count">
+                      {String(techProjects.length).padStart(2, '0')} builds
                     </span>
                   </div>
-
-                  <div className="project-info">
-                    <div className="project-meta-row">
-                      <h3 className="project-title">
-                        <span className="project-title-index">{project.index}</span>
-                        {project.title}
-                      </h3>
-                      <ArrowUpRight size={19} className="project-arrow" />
-                    </div>
-                    <p className="project-subtitle">{project.subtitle}</p>
-                    <div className="project-tags">
-                      {project.stack.slice(0, 4).map((tech) => (
-                        <span className="tag" key={tech}>
-                          {tech}
-                        </span>
-                      ))}
-                      {project.stack.length > 4 && (
-                        <span className="tag">+{project.stack.length - 4}</span>
-                      )}
-                    </div>
+                  <div className="projects-grid projects-grid--2">
+                    {techProjects.map((project) => (
+                      <ProjectCard
+                        key={project.id}
+                        project={project}
+                        onSelectProject={onSelectProject}
+                      />
+                    ))}
                   </div>
-                </button>
-              ))}
-            </div>
+                </div>
+
+                <div className="projects-group">
+                  <div className="projects-group-head">
+                    <span className="projects-group-label">Ventures &amp; Businesses</span>
+                    <span className="projects-group-count">
+                      {String(ventureProjects.length).padStart(2, '0')} ventures
+                    </span>
+                  </div>
+                  <div className="projects-grid projects-grid--3">
+                    {ventureProjects.map((project) => (
+                      <ProjectCard
+                        key={project.id}
+                        project={project}
+                        onSelectProject={onSelectProject}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div
+                className={`projects-grid ${
+                  filtered.length === 3 ? 'projects-grid--3' : 'projects-grid--2'
+                }`}
+              >
+                {filtered.map((project) => (
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    onSelectProject={onSelectProject}
+                  />
+                ))}
+              </div>
+            )
           ) : (
             <div className="projects-list">
               {filtered.map((project) => (
@@ -116,13 +172,13 @@ export function Projects({ projects, onSelectProject }) {
                   type="button"
                   className="project-row"
                   onClick={() => onSelectProject(project)}
-                  aria-label={`Inspect case study for ${project.title}`}
+                  aria-label={`Inspect details for ${project.title}`}
                 >
                   <span className="project-row-index">{project.index}</span>
                   <span className="project-row-title">{project.title}</span>
                   <span className="project-row-sub">{project.subtitle}</span>
                   <span className="project-row-year">
-                    {project.category} · {project.year}
+                    {project.groupLabel || project.category} · {project.year}
                   </span>
                   <ArrowUpRight size={18} className="project-arrow" />
                 </button>
