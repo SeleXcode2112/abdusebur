@@ -579,7 +579,7 @@ export const portfolioData = {
       number: '01',
       title: 'Full-Stack Web Development',
       summary:
-        'Designing, building, and deploying fast, responsive websites, custom dashboards, and full-stack web applications.',
+        'Designing, building, and deploying fast, responsive websites, custom admin dashboards, and database-backed full-stack web applications. From React and Next.js interfaces to secure Node.js, Express, and NestJS REST APIs with PostgreSQL, MongoDB, or MySQL, every build is engineered for clean maintainability, accessibility, and dependable cloud delivery using Docker and CI/CD pipelines.',
       deliverables: [
         'Responsive websites',
         'Custom dashboards',
@@ -591,7 +591,7 @@ export const portfolioData = {
       number: '02',
       title: 'Interior & Exterior Construction Consulting',
       summary:
-        'End-to-end architectural finishing, structural planning, and contracting services through Afni Construction.',
+        'End-to-end architectural finishing, structural planning, and contracting services backed by over 10 years of hands-on leadership through Afni Interior & Exterior Construction. I guide residential and commercial projects from concept coordination and material selection (including marble and tiles) through disciplined site supervision, quality control, and on-schedule delivery.',
       deliverables: [
         'Interior remodeling',
         'Exterior structural work',
@@ -603,7 +603,7 @@ export const portfolioData = {
       number: '03',
       title: 'Specialty Coffee Sourcing & Quality Consulting',
       summary:
-        'Sensory evaluation, cupping analysis, and brand/supply chain guidance via Velvia Coffee.',
+        'Professional sensory evaluation, cupping analysis, and brand or supply-chain guidance rooted in certified coffee cupping expertise and hands-on venture building at Velvia Coffee. I help buyers, roasters, and emerging coffee brands strengthen green bean selection, establish consistent grading standards, and position specialty lots for stronger commercial value.',
       deliverables: [
         'Coffee cupping & grading',
         'Green bean sourcing',
@@ -615,7 +615,7 @@ export const portfolioData = {
       number: '04',
       title: 'Business & Technical Strategy',
       summary:
-        'Helping startups and SMEs bridge traditional business operations with modern digital infrastructure.',
+        'Helping founders, startups, and SMEs bridge traditional business operations with modern digital infrastructure. Drawing on cross-industry experience founding ventures across construction, specialty coffee, and software (Semaphore Tech), I support practical technical scoping, workflow digitization, sales and operations alignment, and scalable execution roadmaps.',
       deliverables: [
         'Digital transformation',
         'Venture & startup planning',
