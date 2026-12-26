@@ -1,4 +1,4 @@
-import profileImg from '../assets/profile.jpg'
+import profileImg from '../assets/profile.png'
 import projectChatgptImg from '../assets/project-chatgpt.png'
 import projectForumImg from '../assets/project-forum.png'
 import projectNetflixImg from '../assets/project-netflix.png'
