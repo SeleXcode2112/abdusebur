@@ -4773,6 +4773,402 @@ body,
   transform: translateX(4px);
 }
 
+/* ==========================================================================
+   CONTACT SECTION — Special Studio Layout
+   Status Strip · Featured Email · 3-Up Channel Tiles · Interactive Topic Form
+   Scoped exclusively to #contact
+   ========================================================================== */
+#contact.contact-section {
+  background-image:
+    radial-gradient(ellipse 52% 45% at 88% 22%, rgba(37, 99, 235, 0.1), transparent 65%),
+    radial-gradient(ellipse 46% 42% at 10% 80%, rgba(56, 189, 248, 0.08), transparent 65%);
+}
+
+[data-theme='light'] #contact.contact-section {
+  background-image:
+    radial-gradient(ellipse 52% 45% at 88% 22%, rgba(37, 99, 235, 0.065), transparent 65%),
+    radial-gradient(ellipse 46% 42% at 10% 80%, rgba(56, 189, 248, 0.09), transparent 65%);
+}
+
+/* Full-width flat editorial availability & live clock bar (no card box) */
+#contact .contact-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem 1.5rem;
+  padding: 0.9rem 0;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+  border-radius: 0;
+  border: none;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  box-shadow: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+#contact .contact-status-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+#contact .contact-status-sep {
+  width: 1px;
+  height: 14px;
+  background-color: var(--line-strong);
+}
+
+#contact .contact-heading {
+  font-size: clamp(2.15rem, 4vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+/* Open editorial direct email row (no card box) */
+#contact .contact-email-box {
+  position: relative;
+  overflow: visible;
+  margin-top: 2.25rem;
+  padding: 0 0 1.25rem;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid var(--line-strong);
+  background: transparent;
+  box-shadow: none;
+  transition: border-color 0.25s var(--ease-out);
+}
+
+#contact .contact-email-box::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 64px;
+  height: 2px;
+  background: var(--brand-gradient);
+  transition: width 0.35s var(--ease-out);
+}
+
+#contact .contact-email-box:hover {
+  border-bottom-color: var(--accent);
+  transform: none;
+  box-shadow: none;
+}
+
+#contact .contact-email-box:hover::before {
+  width: 100%;
+}
+
+#contact .contact-email-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+#contact .contact-email-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+/* Flat hairline-divided channel rows (GitHub, Telegram, Phone — no cards) */
+#contact .contact-channels-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 0.35rem;
+}
+
+#contact .channel-tile {
+  display: grid;
+  grid-template-columns: 36px 100px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 0.25rem;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  box-shadow: none;
+  transition:
+    padding-left 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out),
+    background-color 0.25s var(--ease-out);
+}
+
+#contact .channel-tile:hover {
+  border-bottom-color: var(--accent-line);
+  background-color: rgba(37, 99, 235, 0.04);
+  padding-left: 0.7rem;
+  transform: none;
+  box-shadow: none;
+}
+
+#contact .channel-tile-top {
+  display: contents;
+}
+
+#contact .channel-icon {
+  grid-column: 1;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s var(--ease-out), color 0.25s var(--ease-out);
+}
+
+#contact .channel-tile:hover .channel-icon {
+  background: transparent;
+  color: var(--accent);
+  transform: scale(1.1);
+}
+
+#contact .channel-arrow {
+  grid-column: 4;
+  justify-self: end;
+  color: var(--text-muted);
+  transition: transform 0.25s var(--ease-out), color 0.25s var(--ease-out);
+}
+
+#contact .channel-tile:hover .channel-arrow {
+  transform: translate(2px, -2px);
+  color: var(--accent);
+}
+
+#contact .channel-label {
+  grid-column: 2;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+#contact .channel-handle {
+  grid-column: 3;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  word-break: break-word;
+}
+
+/* Open editorial form — zero outer card, clean underline inputs */
+#contact .contact-form-card {
+  padding: 0 0 0 clamp(0rem, 3vw, 2.75rem);
+  border-radius: 0;
+  border: none;
+  border-left: 1px solid var(--line);
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+#contact .contact-form-card::before {
+  display: none;
+}
+
+#contact .contact-form-card:hover,
+#contact .contact-form-card:focus-within {
+  border-color: var(--line);
+  border-left-color: var(--line-strong);
+  box-shadow: none;
+  transform: none;
+}
+
+#contact .field input,
+#contact .field textarea {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  padding: 0.72rem 0;
+}
+
+#contact .field input:focus,
+#contact .field textarea:focus {
+  background-color: transparent;
+  border-bottom-color: var(--accent);
+}
+
+/* Interactive Inquiry Topic Picker */
+#contact .topic-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--line);
+}
+
+#contact .topic-picker-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+#contact .topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#contact .topic-chip {
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition:
+    border-color 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out);
+}
+
+#contact .topic-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+#contact .topic-chip.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+
+#contact .field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+#contact .field-count {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+#contact .form-status-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--brand-gradient);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Light Mode — open editorial contrast */
+[data-theme='light'] #contact .contact-status-strip,
+[data-theme='light'] #contact .contact-email-box,
+[data-theme='light'] #contact .channel-tile,
+[data-theme='light'] #contact .contact-form-card {
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-theme='light'] #contact .contact-email-box:hover {
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-theme='light'] #contact .channel-tile:hover {
+  background-color: rgba(37, 99, 235, 0.035);
+  box-shadow: none;
+}
+
+[data-theme='light'] #contact .channel-icon {
+  background: transparent;
+  border: none;
+  color: #2563EB;
+}
+
+[data-theme='light'] #contact .field input,
+[data-theme='light'] #contact .field textarea {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(11, 31, 68, 0.2);
+  color: #0B1F44;
+}
+
+[data-theme='light'] #contact .field input:focus,
+[data-theme='light'] #contact .field textarea:focus {
+  background-color: transparent;
+  border-bottom-color: #2563EB;
+}
+
+[data-theme='light'] #contact .topic-chip {
+  background: transparent;
+  border-color: rgba(11, 31, 68, 0.16);
+  color: #334A70;
+}
+
+[data-theme='light'] #contact .topic-chip:hover {
+  border-color: #2563EB;
+  color: #2563EB;
+}
+
+[data-theme='light'] #contact .topic-chip.is-active {
+  background-color: #2563EB;
+  border-color: #2563EB;
+  color: #FFFFFF;
+}
+
+@media (max-width: 1024px) {
+  #contact .contact-form-card {
+    padding-left: 0;
+    padding-top: 2.25rem;
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 780px) {
+  #contact .contact-status-sep {
+    display: none;
+  }
+
+  #contact .channel-tile {
+    grid-template-columns: 30px minmax(0, 1fr) 20px;
+    gap: 0.35rem 0.7rem;
+  }
+
+  #contact .channel-label {
+    grid-column: 2;
+  }
+
+  #contact .channel-handle {
+    grid-column: 2;
+  }
+
+  #contact .channel-arrow {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+
+  #contact .contact-email-row {
+    flex-wrap: wrap;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
