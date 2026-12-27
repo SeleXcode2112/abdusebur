@@ -94,7 +94,7 @@ export const portfolioData = {
     },
     email: 'abdusebur1@gmail.com',
     phone: '+251911464229',
-    resumeUrl: '#contact', // Replace with '/resume.pdf' or Google Drive URL
+    resumeUrl: '/cv',
     socials: [
       { label: 'GitHub', handle: '@AbdiAAlie-126', url: 'https://github.com/AbdiAAlie-126' },
       { label: 'Telegram', handle: '@mahtiz', url: 'https://t.me/mahtiz' },

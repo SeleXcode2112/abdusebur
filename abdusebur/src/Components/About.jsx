@@ -1,5 +1,5 @@
 import { useReveal } from '../hooks/useReveal'
-import { ImageIcon } from './Icons'
+import { ArrowUpRight, ImageIcon } from './Icons'
 
 export function About({ profile }) {
   const { about } = profile
@@ -52,6 +52,12 @@ export function About({ profile }) {
               {about.paragraphs.map((text, idx) => (
                 <p key={idx}>{text}</p>
               ))}
+              <div style={{ marginTop: '0.35rem' }}>
+                <a href="/cv" className="btn btn-secondary cv-open-btn">
+                  Read Full CV
+                  <ArrowUpRight size={15} />
+                </a>
+              </div>
             </div>
 
             <div className="about-principles">

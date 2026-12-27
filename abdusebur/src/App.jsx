@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { About } from './Components/About'
+import { CVPage } from './Components/CVPage'
 import { Contact } from './Components/Contact'
 import { Experience } from './Components/Experience'
 import { Footer } from './Components/Footer'
@@ -31,11 +32,17 @@ function normalizePath(pathname) {
   return pathname.replace(/\/+$/, '') || '/'
 }
 
-function getSectionFromPath(pathname) {
+function getRouteInfo(pathname) {
   const clean = normalizePath(pathname)
-  if (clean === '/' || clean === '/index.html' || clean === '/home') return null
+  if (clean === '/cv') return { type: 'cv', section: null }
+  if (clean === '/' || clean === '/index.html' || clean === '/home') {
+    return { type: 'home', section: null }
+  }
   const slug = clean.slice(1)
-  return SECTION_IDS.includes(slug) ? slug : undefined
+  if (SECTION_IDS.includes(slug)) {
+    return { type: 'home', section: slug }
+  }
+  return { type: 'notfound', section: null }
 }
 
 function scrollToSection(sectionId, behavior = 'smooth') {
@@ -57,33 +64,40 @@ function App() {
   )
   const navLockRef = useRef({ active: false, targetId: '', until: 0 })
 
-  const currentSection = getSectionFromPath(pathname)
-  const showNotFound = currentSection === undefined
+  const route = getRouteInfo(pathname)
+  const showCV = route.type === 'cv'
+  const showNotFound = route.type === 'notfound'
 
   const navigateTo = useCallback((targetPath, behavior = 'smooth') => {
     const clean = normalizePath(targetPath)
-    const section = getSectionFromPath(clean)
-    if (section === undefined) return
+    const nextRoute = getRouteInfo(clean)
+    if (nextRoute.type === 'notfound') return
 
-    const wasNotFound = getSectionFromPath(window.location.pathname) === undefined
+    const wasSubPage = getRouteInfo(window.location.pathname).type !== 'home'
     if (normalizePath(window.location.pathname) !== clean) {
       window.history.pushState({}, '', clean)
     }
     setPathname(clean)
 
+    if (nextRoute.type === 'cv') {
+      navLockRef.current = { active: false, targetId: '', until: 0 }
+      window.scrollTo({ top: 0, behavior: 'auto' })
+      return
+    }
+
     // Lock scroll-spy URL updates while smooth scrolling so intermediate sections never flicker
     navLockRef.current = {
       active: true,
-      targetId: section || '',
+      targetId: nextRoute.section || '',
       until: Date.now() + (behavior === 'auto' ? 200 : 1400),
     }
 
-    if (wasNotFound) {
+    if (wasSubPage) {
       window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(() => scrollToSection(section, behavior))
+        window.requestAnimationFrame(() => scrollToSection(nextRoute.section, behavior))
       })
     } else {
-      scrollToSection(section, behavior)
+      scrollToSection(nextRoute.section, behavior)
     }
   }, [])
 
@@ -92,14 +106,14 @@ function App() {
     const onPopState = () => {
       const nextPath = window.location.pathname
       setPathname(nextPath)
-      const section = getSectionFromPath(nextPath)
-      if (section !== undefined) {
+      const nextRoute = getRouteInfo(nextPath)
+      if (nextRoute.type === 'home') {
         navLockRef.current = {
           active: true,
-          targetId: section || '',
+          targetId: nextRoute.section || '',
           until: Date.now() + 1400,
         }
-        window.requestAnimationFrame(() => scrollToSection(section, 'smooth'))
+        window.requestAnimationFrame(() => scrollToSection(nextRoute.section, 'smooth'))
       }
     }
     window.addEventListener('popstate', onPopState)
@@ -108,17 +122,17 @@ function App() {
 
   // Scroll smoothly when visiting a clean URL like /projects directly
   useEffect(() => {
-    const initialSection = getSectionFromPath(window.location.pathname)
-    if (initialSection) {
+    const initialRoute = getRouteInfo(window.location.pathname)
+    if (initialRoute.type === 'home' && initialRoute.section) {
       const id = window.setTimeout(() => {
-        scrollToSection(initialSection, 'auto')
+        scrollToSection(initialRoute.section, 'auto')
       }, 60)
       return () => window.clearTimeout(id)
     }
     return undefined
   }, [])
 
-  // Intercept clean internal section links site-wide (no full-page reload)
+  // Intercept internal links site-wide (no full-page reload)
   useEffect(() => {
     const onClick = (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
@@ -131,7 +145,6 @@ function App() {
       const rawHref = anchor.getAttribute('href')
       if (!rawHref) return
 
-      // Handle both clean paths (/projects) and legacy hash links (#projects)
       if (rawHref.startsWith('#')) {
         const slug = rawHref.slice(1)
         if (slug === 'home' || slug === 'top') {
@@ -146,7 +159,7 @@ function App() {
 
       if (rawHref.startsWith('/')) {
         const clean = normalizePath(rawHref.replace(/^\/#/, '/'))
-        if (getSectionFromPath(clean) !== undefined) {
+        if (getRouteInfo(clean).type !== 'notfound') {
           e.preventDefault()
           navigateTo(clean)
         }
@@ -192,7 +205,7 @@ function App() {
         profile={portfolioData.profile}
         theme={theme}
         onToggleTheme={toggleTheme}
-        syncUrl={!showNotFound}
+        syncUrl={route.type === 'home'}
         navLockRef={navLockRef}
       />
 
@@ -202,6 +215,12 @@ function App() {
             profile={portfolioData.profile}
             theme={theme}
             onGoHome={() => navigateTo('/')}
+          />
+        ) : showCV ? (
+          <CVPage
+            data={portfolioData}
+            theme={theme}
+            onBack={() => navigateTo('/')}
           />
         ) : (
           <>
@@ -228,7 +247,7 @@ function App() {
 
       <Footer profile={portfolioData.profile} theme={theme} />
 
-      {!showNotFound && (
+      {route.type === 'home' && (
         <ProjectModal
           project={selectedProject}
           projects={portfolioData.projects}

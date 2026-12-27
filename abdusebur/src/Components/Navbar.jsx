@@ -161,6 +161,10 @@ export function Navbar({
           </nav>
 
           <div className="nav-actions">
+            <a href="/cv" className="nav-cv-btn" aria-label="Read online CV">
+              Read CV
+            </a>
+
             <button
               type="button"
               className="theme-toggle"
@@ -236,6 +240,16 @@ export function Navbar({
               </a>
             </li>
           ))}
+          <li>
+            <a
+              href="/cv"
+              className="mobile-drawer-link mobile-drawer-link--cv"
+              onClick={() => setMenuOpen(false)}
+            >
+              <span>07</span>
+              Read CV
+            </a>
+          </li>
         </ul>
 
         <div className="mobile-drawer-meta">

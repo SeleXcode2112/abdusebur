@@ -43,6 +43,10 @@ export function Footer({ profile, theme = 'light' }) {
         </div>
 
         <div className="footer-right">
+          <a href="/cv" className="back-to-top" aria-label="Read online CV">
+            Read CV
+          </a>
+
           <span className="footer-clock">
             <span className="status-dot" aria-hidden="true" />
             {city} · {time}
