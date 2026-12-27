@@ -56,10 +56,6 @@ export function Hero({ profile }) {
               {hero.primaryCta}
               <ArrowDown size={15} />
             </a>
-            <a href="/cv" className="btn btn-secondary hero-cv-btn">
-              Read CV
-              <ArrowUpRight size={15} />
-            </a>
             <a href="/contact" className="btn btn-secondary">
               {hero.secondaryCta}
               <ArrowUpRight size={15} />
